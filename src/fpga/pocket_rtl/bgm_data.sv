@@ -288,9 +288,11 @@ module bgm_data (
 	reg [6:0] text_mem [0:TEXT_DEPTH-1];
 	wire [12:0] t_addr = {t_trk, t_line, t_ch};
 	always @(posedge clk) t_char <= (t_addr < TEXT_DEPTH) ? text_mem[t_addr] : 7'h20;
-	integer ti;
+	integer ti, tj;
 	initial begin
-		for (ti = 0; ti < TEXT_DEPTH; ti = ti + 1) text_mem[ti] = 7'h20;
+		// nested loops: Quartus limits each loop to 5000 iterations
+		for (ti = 0; ti < TEXT_DEPTH; ti = ti + 64)
+			for (tj = 0; tj < 64; tj = tj + 1) text_mem[ti + tj] = 7'h20;
 		text_mem[64] = 7'h52;   // 1:0:0 'R'
 		text_mem[65] = 7'h69;   // 1:0:1 'i'
 		text_mem[66] = 7'h73;   // 1:0:2 's'

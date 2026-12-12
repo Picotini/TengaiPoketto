@@ -130,9 +130,11 @@ def build():
     w('\treg [6:0] text_mem [0:TEXT_DEPTH-1];')
     w('\twire [12:0] t_addr = {t_trk, t_line, t_ch};')
     w('\talways @(posedge clk) t_char <= (t_addr < TEXT_DEPTH) ? text_mem[t_addr] : 7\'h20;')
-    w('\tinteger ti;')
+    w('\tinteger ti, tj;')
     w('\tinitial begin')
-    w("\t\tfor (ti = 0; ti < TEXT_DEPTH; ti = ti + 1) text_mem[ti] = 7'h20;")
+    w('\t\t// nested loops: Quartus limits each loop to 5000 iterations')
+    w("\t\tfor (ti = 0; ti < TEXT_DEPTH; ti = ti + 64)")
+    w("\t\t\tfor (tj = 0; tj < 64; tj = tj + 1) text_mem[ti + tj] = 7'h20;")
     for i, (gid, cmd, lines, artist) in enumerate(tracks, 1):
         for line, s in enumerate(lines):
             for c, ch in enumerate(s):
