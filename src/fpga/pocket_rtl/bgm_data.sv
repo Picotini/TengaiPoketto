@@ -11,14 +11,14 @@ module bgm_data (
 	// sound-latch command -> track index (0 = not a music command)
 	input  wire [2:0]  game,
 	input  wire [7:0]  cmd,
-	output reg  [5:0]  trk,
+	output reg  [6:0]  trk,
 	// text: title line 0 / line 1, 32 chars each, space padded (the artist is not displayed)
-	input  wire [5:0]  t_trk,
+	input  wire [6:0]  t_trk,
 	input  wire        t_line,
 	input  wire [4:0]  t_ch,
 	output reg  [6:0]  t_char,
 	// overlay block size: width in characters (prefix + longest line), 1 = two lines
-	input  wire [5:0]  w_trk,
+	input  wire [6:0]  w_trk,
 	output reg  [5:0]  w_chars,
 	output reg         w_two,
 	// font: bit 0 = leftmost pixel
@@ -27,122 +27,266 @@ module bgm_data (
 	output reg  [7:0]  f_bits
 );
 
-	localparam integer N_TRACKS = 48;
+	localparam integer N_TRACKS = 120;
 
 	// ---- command lookup ----
 	always @(posedge clk) begin
 		case ({game, cmd})
-			{3'd1, 8'h21}: trk <= 6'd1;   // Rising Sun
-			{3'd1, 8'h22}: trk <= 6'd2;   // Shadow of Reich
-			{3'd1, 8'h23}: trk <= 6'd3;   // Flying Wing
-			{3'd1, 8'h24}: trk <= 6'd4;   // White Hell
-			{3'd1, 8'h25}: trk <= 6'd5;   // Dark Cave
-			{3'd1, 8'h26}: trk <= 6'd6;   // Stratosphere Flight
-			{3'd1, 8'h27}: trk <= 6'd7;   // Strange Moon
-			{3'd1, 8'h28}: trk <= 6'd8;   // Decisive Battle
-			{3'd1, 8'h2A}: trk <= 6'd9;   // Devil in the Steel
-			{3'd1, 8'h2B}: trk <= 6'd10;   // Deadline
-			{3'd1, 8'h2C}: trk <= 6'd11;   // Caught in Fire
-			{3'd1, 8'h2D}: trk <= 6'd12;   // Strikers Scramble
-			{3'd1, 8'h2E}: trk <= 6'd13;   // Mission Over
-			{3'd1, 8'h2F}: trk <= 6'd14;   // Battle Report
-			{3'd1, 8'h30}: trk <= 6'd15;   // In The Name of Strikers
-			{3'd1, 8'h31}: trk <= 6'd16;   // Mission Over
-			{3'd2, 8'h20}: trk <= 6'd17;   // Lake Stage
-			{3'd2, 8'h21}: trk <= 6'd18;   // Mountain Stage 1
-			{3'd2, 8'h22}: trk <= 6'd19;   // Fields Stage
-			{3'd2, 8'h23}: trk <= 6'd20;   // Town Stage
-			{3'd2, 8'h24}: trk <= 6'd21;   // Sea of Clouds 1
-			{3'd2, 8'h25}: trk <= 6'd22;   // Sky Castle 1
-			{3'd2, 8'h26}: trk <= 6'd23;   // Inside Castle
-			{3'd2, 8'h27}: trk <= 6'd24;   // Last Boss 1
-			{3'd2, 8'h28}: trk <= 6'd25;   // Sky Castle 2
-			{3'd2, 8'h29}: trk <= 6'd26;   // Sky Castle 3
-			{3'd2, 8'h2A}: trk <= 6'd27;   // Sky Castle 4
-			{3'd2, 8'h2B}: trk <= 6'd28;   // Sky Castle 5
-			{3'd2, 8'h2C}: trk <= 6'd29;   // Sky Castle 6
-			{3'd2, 8'h2D}: trk <= 6'd30;   // Sky Castle 7
-			{3'd2, 8'h2E}: trk <= 6'd31;   // Sky Castle 8
-			{3'd2, 8'h2F}: trk <= 6'd32;   // Sky Castle 9
-			{3'd2, 8'h30}: trk <= 6'd33;   // Sea of Clouds 2
-			{3'd2, 8'h31}: trk <= 6'd34;   // Player Select / / Name Entry 1
-			{3'd2, 8'h32}: trk <= 6'd35;   // Ending Normal 1
-			{3'd2, 8'h33}: trk <= 6'd36;   // Ending Normal 2
-			{3'd2, 8'h34}: trk <= 6'd37;   // Ending Comical
-			{3'd2, 8'h35}: trk <= 6'd38;   // Ending Bad
-			{3'd2, 8'h36}: trk <= 6'd39;   // Stage Clear
-			{3'd2, 8'h37}: trk <= 6'd40;   // Ending
-			{3'd2, 8'h38}: trk <= 6'd41;   // Ending Normal / (Semi long ver)
-			{3'd2, 8'h39}: trk <= 6'd42;   // Ending Normal (Long ver)
-			{3'd2, 8'h3A}: trk <= 6'd43;   // Ending Comical / (Semi long ver)
-			{3'd2, 8'h3B}: trk <= 6'd44;   // Last Boss 2
-			{3'd2, 8'h3C}: trk <= 6'd45;   // Sea of Clouds 3
-			{3'd2, 8'h3D}: trk <= 6'd46;   // Player Select / / Name Entry 2
-			{3'd2, 8'h3E}: trk <= 6'd47;   // Mountain Stage 2
-			{3'd2, 8'h3F}: trk <= 6'd48;   // Last Boss 3
-			default: trk <= 6'd0;
+			{3'd1, 8'h21}: trk <= 7'd1;   // Rising Sun
+			{3'd1, 8'h22}: trk <= 7'd2;   // Shadow of Reich
+			{3'd1, 8'h23}: trk <= 7'd3;   // Flying Wing
+			{3'd1, 8'h24}: trk <= 7'd4;   // White Hell
+			{3'd1, 8'h25}: trk <= 7'd5;   // Dark Cave
+			{3'd1, 8'h26}: trk <= 7'd6;   // Stratosphere Flight
+			{3'd1, 8'h27}: trk <= 7'd7;   // Strange Moon
+			{3'd1, 8'h28}: trk <= 7'd8;   // Decisive Battle
+			{3'd1, 8'h2A}: trk <= 7'd9;   // Devil in the Steel
+			{3'd1, 8'h2B}: trk <= 7'd10;   // Deadline
+			{3'd1, 8'h2C}: trk <= 7'd11;   // Caught in Fire
+			{3'd1, 8'h2D}: trk <= 7'd12;   // Strikers Scramble
+			{3'd1, 8'h2E}: trk <= 7'd13;   // Mission Over
+			{3'd1, 8'h2F}: trk <= 7'd14;   // Battle Report
+			{3'd1, 8'h30}: trk <= 7'd15;   // In The Name of Strikers
+			{3'd1, 8'h31}: trk <= 7'd16;   // Mission Over
+			{3'd2, 8'h20}: trk <= 7'd17;   // Lake Stage
+			{3'd2, 8'h21}: trk <= 7'd18;   // Mountain Stage
+			{3'd2, 8'h22}: trk <= 7'd19;   // Fields Stage
+			{3'd2, 8'h23}: trk <= 7'd20;   // Town Stage
+			{3'd2, 8'h24}: trk <= 7'd21;   // Sea of Clouds
+			{3'd2, 8'h25}: trk <= 7'd22;   // Sky Castle
+			{3'd2, 8'h26}: trk <= 7'd23;   // Inside Castle
+			{3'd2, 8'h27}: trk <= 7'd24;   // Last Boss
+			{3'd2, 8'h28}: trk <= 7'd25;   // Sky Castle 2
+			{3'd2, 8'h29}: trk <= 7'd26;   // Sky Castle 3
+			{3'd2, 8'h2A}: trk <= 7'd27;   // Sky Castle 4
+			{3'd2, 8'h2B}: trk <= 7'd28;   // Sky Castle 5
+			{3'd2, 8'h2C}: trk <= 7'd29;   // Sky Castle 6
+			{3'd2, 8'h2D}: trk <= 7'd30;   // Sky Castle 7
+			{3'd2, 8'h2E}: trk <= 7'd31;   // Sky Castle 8
+			{3'd2, 8'h2F}: trk <= 7'd32;   // Sky Castle 9
+			{3'd2, 8'h30}: trk <= 7'd33;   // Sea of Clouds 2
+			{3'd2, 8'h31}: trk <= 7'd34;   // Player Select / / Name Entry
+			{3'd2, 8'h32}: trk <= 7'd35;   // Ending Normal
+			{3'd2, 8'h33}: trk <= 7'd36;   // Ending Normal 2
+			{3'd2, 8'h34}: trk <= 7'd37;   // Ending Comical
+			{3'd2, 8'h35}: trk <= 7'd38;   // Ending Bad
+			{3'd2, 8'h36}: trk <= 7'd39;   // Stage Clear
+			{3'd2, 8'h37}: trk <= 7'd40;   // Ending
+			{3'd2, 8'h38}: trk <= 7'd41;   // Ending Normal / (Semi long ver)
+			{3'd2, 8'h39}: trk <= 7'd42;   // Ending Normal (Long ver)
+			{3'd2, 8'h3A}: trk <= 7'd43;   // Ending Comical / (Semi long ver)
+			{3'd2, 8'h3B}: trk <= 7'd44;   // Last Boss 2
+			{3'd2, 8'h3C}: trk <= 7'd45;   // Sea of Clouds 3
+			{3'd2, 8'h3D}: trk <= 7'd46;   // Player Select / / Name Entry 2
+			{3'd2, 8'h3E}: trk <= 7'd47;   // Mountain Stage 2
+			{3'd2, 8'h3F}: trk <= 7'd48;   // Last Boss 3
+			{3'd3, 8'h20}: trk <= 7'd49;   // Trap
+			{3'd3, 8'h21}: trk <= 7'd50;   // Invitation
+			{3'd3, 8'h22}: trk <= 7'd51;   // Sky Dance
+			{3'd3, 8'h23}: trk <= 7'd52;   // Torn Silence
+			{3'd3, 8'h24}: trk <= 7'd53;   // Antique Fan
+			{3'd3, 8'h25}: trk <= 7'd54;   // Tall Cedar
+			{3'd3, 8'h26}: trk <= 7'd55;   // Orchestra Practice
+			{3'd3, 8'h27}: trk <= 7'd56;   // Heavy Atmosphere
+			{3'd3, 8'h28}: trk <= 7'd57;   // Ferocious Counterattack
+			{3'd3, 8'h29}: trk <= 7'd58;   // Destruction Dawn Victory
+			{3'd3, 8'h2A}: trk <= 7'd59;   // Treasure (Unused)
+			{3'd3, 8'h2B}: trk <= 7'd60;   // Dear (Boss)
+			{3'd3, 8'h2C}: trk <= 7'd61;   // Last Resort / (Final Boss 1)
+			{3'd3, 8'h2D}: trk <= 7'd62;   // Nirvana (Final Boss 2)
+			{3'd3, 8'h2E}: trk <= 7'd63;   // Destruction Formation
+			{3'd3, 8'h2F}: trk <= 7'd64;   // And... (Ending 1)
+			{3'd3, 8'h30}: trk <= 7'd65;   // That's it (Ending 2)
+			{3'd3, 8'h31}: trk <= 7'd66;   // Sadness (Ending 3)
+			{3'd3, 8'h32}: trk <= 7'd67;   // Gem of Hope (Title)
+			{3'd3, 8'h33}: trk <= 7'd68;   // Bad as me, aren't you ?
+			{3'd3, 8'h35}: trk <= 7'd69;   // Signs of Ruin
+			{3'd3, 8'h36}: trk <= 7'd70;   // Trap 2
+			{3'd4, 8'h20}: trk <= 7'd71;   // The Ending of Gunbird D
+			{3'd4, 8'h21}: trk <= 7'd72;   // Discover the Dream
+			{3'd4, 8'h22}: trk <= 7'd73;   // We did it
+			{3'd4, 8'h23}: trk <= 7'd74;   // Dreamin' Again
+			{3'd4, 8'h28}: trk <= 7'd75;   // Backstar's Fortress
+			{3'd4, 8'h29}: trk <= 7'd76;   // Pointed Square
+			{3'd4, 8'h2A}: trk <= 7'd77;   // Trick Tramp Train
+			{3'd4, 8'h2B}: trk <= 7'd78;   // Shot in the Underground
+			{3'd4, 8'h30}: trk <= 7'd79;   // Unknown Objects
+			{3'd4, 8'h31}: trk <= 7'd80;   // Mystery Circle
+			{3'd4, 8'h32}: trk <= 7'd81;   // The Trap from the Ancient
+			{3'd4, 8'h38}: trk <= 7'd82;   // Chase the Case
+			{3'd4, 8'h39}: trk <= 7'd83;   // High Energy
+			{3'd4, 8'h3A}: trk <= 7'd84;   // Reborn
+			{3'd4, 8'h3B}: trk <= 7'd85;   // The Ending of Gunbird A
+			{3'd4, 8'h3C}: trk <= 7'd86;   // The Ending of Gunbird B
+			{3'd4, 8'h3D}: trk <= 7'd87;   // The Ending of Gunbird C
+			{3'd4, 8'h3E}: trk <= 7'd88;   // Aqua Blue
+			{3'd5, 8'h20}: trk <= 7'd89;   // Karatedo
+			{3'd5, 8'h21}: trk <= 7'd90;   // Cyborg (Main Theme)
+			{3'd5, 8'h22}: trk <= 7'd91;   // Boxing Theme
+			{3'd5, 8'h23}: trk <= 7'd92;   // Muay Thai Theme
+			{3'd5, 8'h24}: trk <= 7'd93;   // Sumo Theme
+			{3'd5, 8'h25}: trk <= 7'd94;   // Commando Sambo Theme
+			{3'd5, 8'h26}: trk <= 7'd95;   // Girls on Ring
+			{3'd5, 8'h27}: trk <= 7'd96;   // Mr Bear (Final Stage)
+			{3'd5, 8'h28}: trk <= 7'd97;   // Cyborg 2 (Main Theme)
+			{3'd5, 8'h29}: trk <= 7'd98;   // Character Select / / Ranking
+			{3'd5, 8'h2A}: trk <= 7'd99;   // Character Select / / Ranking 2
+			{3'd5, 8'h2B}: trk <= 7'd100;   // Character Select / / Ranking 3
+			{3'd5, 8'h2C}: trk <= 7'd101;   // Unknown BGM 1
+			{3'd5, 8'h2D}: trk <= 7'd102;   // Unknown BGM 1
+			{3'd5, 8'h2E}: trk <= 7'd103;   // Game Over
+			{3'd5, 8'h2F}: trk <= 7'd104;   // Unknown BGM 2
+			{3'd5, 8'h30}: trk <= 7'd105;   // Ending 6
+			{3'd5, 8'h31}: trk <= 7'd106;   // Ending 1
+			{3'd5, 8'h32}: trk <= 7'd107;   // Ending 2
+			{3'd5, 8'h33}: trk <= 7'd108;   // Ending 3
+			{3'd5, 8'h34}: trk <= 7'd109;   // Unknown BGM 4
+			{3'd5, 8'h35}: trk <= 7'd110;   // Ending 8
+			{3'd5, 8'h36}: trk <= 7'd111;   // Ending 9
+			{3'd5, 8'h37}: trk <= 7'd112;   // Ending 5
+			{3'd5, 8'h38}: trk <= 7'd113;   // Ending 4
+			{3'd5, 8'h39}: trk <= 7'd114;   // Ending 7
+			{3'd5, 8'h3A}: trk <= 7'd115;   // Winner Screen
+			{3'd5, 8'h3B}: trk <= 7'd116;   // VS Screen
+			{3'd5, 8'h3C}: trk <= 7'd117;   // Tournament Bracket
+			{3'd5, 8'h3D}: trk <= 7'd118;   // Unknown BGM 3
+			{3'd5, 8'h3E}: trk <= 7'd119;   // Tournament Champion
+			{3'd5, 8'h3F}: trk <= 7'd120;   // Mr Bear Appears
+			default: trk <= 7'd0;
 		endcase
 	end
 
 	// ---- block size ----
 	always @(posedge clk) begin
 		case (w_trk)
-			6'd1: begin w_chars <= 6'd12; w_two <= 1'b0; end
-			6'd2: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd3: begin w_chars <= 6'd13; w_two <= 1'b0; end
-			6'd4: begin w_chars <= 6'd12; w_two <= 1'b0; end
-			6'd5: begin w_chars <= 6'd11; w_two <= 1'b0; end
-			6'd6: begin w_chars <= 6'd21; w_two <= 1'b0; end
-			6'd7: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd8: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd9: begin w_chars <= 6'd20; w_two <= 1'b0; end
-			6'd10: begin w_chars <= 6'd10; w_two <= 1'b0; end
-			6'd11: begin w_chars <= 6'd16; w_two <= 1'b0; end
-			6'd12: begin w_chars <= 6'd19; w_two <= 1'b0; end
-			6'd13: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd14: begin w_chars <= 6'd15; w_two <= 1'b0; end
-			6'd15: begin w_chars <= 6'd25; w_two <= 1'b0; end
-			6'd16: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd17: begin w_chars <= 6'd12; w_two <= 1'b0; end
-			6'd18: begin w_chars <= 6'd18; w_two <= 1'b0; end
-			6'd19: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd20: begin w_chars <= 6'd12; w_two <= 1'b0; end
-			6'd21: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd22: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd23: begin w_chars <= 6'd15; w_two <= 1'b0; end
-			6'd24: begin w_chars <= 6'd13; w_two <= 1'b0; end
-			6'd25: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd26: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd27: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd28: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd29: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd30: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd31: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd32: begin w_chars <= 6'd14; w_two <= 1'b0; end
-			6'd33: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd34: begin w_chars <= 6'd17; w_two <= 1'b1; end
-			6'd35: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd36: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd37: begin w_chars <= 6'd16; w_two <= 1'b0; end
-			6'd38: begin w_chars <= 6'd12; w_two <= 1'b0; end
-			6'd39: begin w_chars <= 6'd13; w_two <= 1'b0; end
-			6'd40: begin w_chars <= 6'd8; w_two <= 1'b0; end
-			6'd41: begin w_chars <= 6'd17; w_two <= 1'b1; end
-			6'd42: begin w_chars <= 6'd26; w_two <= 1'b0; end
-			6'd43: begin w_chars <= 6'd17; w_two <= 1'b1; end
-			6'd44: begin w_chars <= 6'd13; w_two <= 1'b0; end
-			6'd45: begin w_chars <= 6'd17; w_two <= 1'b0; end
-			6'd46: begin w_chars <= 6'd17; w_two <= 1'b1; end
-			6'd47: begin w_chars <= 6'd18; w_two <= 1'b0; end
-			6'd48: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd1: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd2: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd3: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd4: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd5: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd6: begin w_chars <= 6'd21; w_two <= 1'b0; end
+			7'd7: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd8: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd9: begin w_chars <= 6'd20; w_two <= 1'b0; end
+			7'd10: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd11: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd12: begin w_chars <= 6'd19; w_two <= 1'b0; end
+			7'd13: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd14: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd15: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd16: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd17: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd18: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd19: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd20: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd21: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd22: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd23: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd24: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd25: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd26: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd27: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd28: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd29: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd30: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd31: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd32: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd33: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd34: begin w_chars <= 6'd17; w_two <= 1'b1; end
+			7'd35: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd36: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd37: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd38: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd39: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd40: begin w_chars <= 6'd8; w_two <= 1'b0; end
+			7'd41: begin w_chars <= 6'd17; w_two <= 1'b1; end
+			7'd42: begin w_chars <= 6'd26; w_two <= 1'b0; end
+			7'd43: begin w_chars <= 6'd17; w_two <= 1'b1; end
+			7'd44: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd45: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd46: begin w_chars <= 6'd17; w_two <= 1'b1; end
+			7'd47: begin w_chars <= 6'd18; w_two <= 1'b0; end
+			7'd48: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd49: begin w_chars <= 6'd6; w_two <= 1'b0; end
+			7'd50: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd51: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd52: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd53: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd54: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd55: begin w_chars <= 6'd20; w_two <= 1'b0; end
+			7'd56: begin w_chars <= 6'd18; w_two <= 1'b0; end
+			7'd57: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd58: begin w_chars <= 6'd26; w_two <= 1'b0; end
+			7'd59: begin w_chars <= 6'd19; w_two <= 1'b0; end
+			7'd60: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd61: begin w_chars <= 6'd16; w_two <= 1'b1; end
+			7'd62: begin w_chars <= 6'd24; w_two <= 1'b0; end
+			7'd63: begin w_chars <= 6'd23; w_two <= 1'b0; end
+			7'd64: begin w_chars <= 6'd19; w_two <= 1'b0; end
+			7'd65: begin w_chars <= 6'd22; w_two <= 1'b0; end
+			7'd66: begin w_chars <= 6'd20; w_two <= 1'b0; end
+			7'd67: begin w_chars <= 6'd21; w_two <= 1'b0; end
+			7'd68: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd69: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd70: begin w_chars <= 6'd8; w_two <= 1'b0; end
+			7'd71: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd72: begin w_chars <= 6'd20; w_two <= 1'b0; end
+			7'd73: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd74: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd75: begin w_chars <= 6'd21; w_two <= 1'b0; end
+			7'd76: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd77: begin w_chars <= 6'd19; w_two <= 1'b0; end
+			7'd78: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd79: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd80: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd81: begin w_chars <= 6'd27; w_two <= 1'b0; end
+			7'd82: begin w_chars <= 6'd16; w_two <= 1'b0; end
+			7'd83: begin w_chars <= 6'd13; w_two <= 1'b0; end
+			7'd84: begin w_chars <= 6'd8; w_two <= 1'b0; end
+			7'd85: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd86: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd87: begin w_chars <= 6'd25; w_two <= 1'b0; end
+			7'd88: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd89: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd90: begin w_chars <= 6'd21; w_two <= 1'b0; end
+			7'd91: begin w_chars <= 6'd14; w_two <= 1'b0; end
+			7'd92: begin w_chars <= 6'd17; w_two <= 1'b0; end
+			7'd93: begin w_chars <= 6'd12; w_two <= 1'b0; end
+			7'd94: begin w_chars <= 6'd22; w_two <= 1'b0; end
+			7'd95: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd96: begin w_chars <= 6'd23; w_two <= 1'b0; end
+			7'd97: begin w_chars <= 6'd23; w_two <= 1'b0; end
+			7'd98: begin w_chars <= 6'd20; w_two <= 1'b1; end
+			7'd99: begin w_chars <= 6'd20; w_two <= 1'b1; end
+			7'd100: begin w_chars <= 6'd20; w_two <= 1'b1; end
+			7'd101: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd102: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd103: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd104: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd105: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd106: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd107: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd108: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd109: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd110: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd111: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd112: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd113: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd114: begin w_chars <= 6'd10; w_two <= 1'b0; end
+			7'd115: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd116: begin w_chars <= 6'd11; w_two <= 1'b0; end
+			7'd117: begin w_chars <= 6'd20; w_two <= 1'b0; end
+			7'd118: begin w_chars <= 6'd15; w_two <= 1'b0; end
+			7'd119: begin w_chars <= 6'd21; w_two <= 1'b0; end
+			7'd120: begin w_chars <= 6'd17; w_two <= 1'b0; end
 			default: begin w_chars <= 6'd0; w_two <= 1'b0; end
 		endcase
 	end
 
-	// ---- text ROM: {track[5:0], line, char[4:0]} ----
-	localparam integer TEXT_DEPTH = 3136;
+	// ---- text ROM: {track[6:0], line, char[4:0]} ----
+	localparam integer TEXT_DEPTH = 7744;
 	reg [6:0] text_mem [0:TEXT_DEPTH-1];
-	wire [11:0] t_addr = {t_trk, t_line, t_ch};
+	wire [12:0] t_addr = {t_trk, t_line, t_ch};
 	always @(posedge clk) t_char <= (t_addr < TEXT_DEPTH) ? text_mem[t_addr] : 7'h20;
 	integer ti;
 	initial begin
@@ -365,7 +509,6 @@ module bgm_data (
 		text_mem[1163] = 7'h61;   // 18:0:11 'a'
 		text_mem[1164] = 7'h67;   // 18:0:12 'g'
 		text_mem[1165] = 7'h65;   // 18:0:13 'e'
-		text_mem[1167] = 7'h31;   // 18:0:15 '1'
 		text_mem[1216] = 7'h46;   // 19:0:0 'F'
 		text_mem[1217] = 7'h69;   // 19:0:1 'i'
 		text_mem[1218] = 7'h65;   // 19:0:2 'e'
@@ -397,7 +540,6 @@ module bgm_data (
 		text_mem[1354] = 7'h75;   // 21:0:10 'u'
 		text_mem[1355] = 7'h64;   // 21:0:11 'd'
 		text_mem[1356] = 7'h73;   // 21:0:12 's'
-		text_mem[1358] = 7'h31;   // 21:0:14 '1'
 		text_mem[1408] = 7'h53;   // 22:0:0 'S'
 		text_mem[1409] = 7'h6B;   // 22:0:1 'k'
 		text_mem[1410] = 7'h79;   // 22:0:2 'y'
@@ -407,7 +549,6 @@ module bgm_data (
 		text_mem[1415] = 7'h74;   // 22:0:7 't'
 		text_mem[1416] = 7'h6C;   // 22:0:8 'l'
 		text_mem[1417] = 7'h65;   // 22:0:9 'e'
-		text_mem[1419] = 7'h31;   // 22:0:11 '1'
 		text_mem[1472] = 7'h49;   // 23:0:0 'I'
 		text_mem[1473] = 7'h6E;   // 23:0:1 'n'
 		text_mem[1474] = 7'h73;   // 23:0:2 's'
@@ -428,7 +569,6 @@ module bgm_data (
 		text_mem[1542] = 7'h6F;   // 24:0:6 'o'
 		text_mem[1543] = 7'h73;   // 24:0:7 's'
 		text_mem[1544] = 7'h73;   // 24:0:8 's'
-		text_mem[1546] = 7'h31;   // 24:0:10 '1'
 		text_mem[1600] = 7'h53;   // 25:0:0 'S'
 		text_mem[1601] = 7'h6B;   // 25:0:1 'k'
 		text_mem[1602] = 7'h79;   // 25:0:2 'y'
@@ -543,7 +683,6 @@ module bgm_data (
 		text_mem[2215] = 7'h74;   // 34:1:7 't'
 		text_mem[2216] = 7'h72;   // 34:1:8 'r'
 		text_mem[2217] = 7'h79;   // 34:1:9 'y'
-		text_mem[2219] = 7'h31;   // 34:1:11 '1'
 		text_mem[2240] = 7'h45;   // 35:0:0 'E'
 		text_mem[2241] = 7'h6E;   // 35:0:1 'n'
 		text_mem[2242] = 7'h64;   // 35:0:2 'd'
@@ -556,7 +695,6 @@ module bgm_data (
 		text_mem[2250] = 7'h6D;   // 35:0:10 'm'
 		text_mem[2251] = 7'h61;   // 35:0:11 'a'
 		text_mem[2252] = 7'h6C;   // 35:0:12 'l'
-		text_mem[2254] = 7'h31;   // 35:0:14 '1'
 		text_mem[2304] = 7'h45;   // 36:0:0 'E'
 		text_mem[2305] = 7'h6E;   // 36:0:1 'n'
 		text_mem[2306] = 7'h64;   // 36:0:2 'd'
@@ -747,6 +885,969 @@ module bgm_data (
 		text_mem[3079] = 7'h73;   // 48:0:7 's'
 		text_mem[3080] = 7'h73;   // 48:0:8 's'
 		text_mem[3082] = 7'h33;   // 48:0:10 '3'
+		text_mem[3136] = 7'h54;   // 49:0:0 'T'
+		text_mem[3137] = 7'h72;   // 49:0:1 'r'
+		text_mem[3138] = 7'h61;   // 49:0:2 'a'
+		text_mem[3139] = 7'h70;   // 49:0:3 'p'
+		text_mem[3200] = 7'h49;   // 50:0:0 'I'
+		text_mem[3201] = 7'h6E;   // 50:0:1 'n'
+		text_mem[3202] = 7'h76;   // 50:0:2 'v'
+		text_mem[3203] = 7'h69;   // 50:0:3 'i'
+		text_mem[3204] = 7'h74;   // 50:0:4 't'
+		text_mem[3205] = 7'h61;   // 50:0:5 'a'
+		text_mem[3206] = 7'h74;   // 50:0:6 't'
+		text_mem[3207] = 7'h69;   // 50:0:7 'i'
+		text_mem[3208] = 7'h6F;   // 50:0:8 'o'
+		text_mem[3209] = 7'h6E;   // 50:0:9 'n'
+		text_mem[3264] = 7'h53;   // 51:0:0 'S'
+		text_mem[3265] = 7'h6B;   // 51:0:1 'k'
+		text_mem[3266] = 7'h79;   // 51:0:2 'y'
+		text_mem[3268] = 7'h44;   // 51:0:4 'D'
+		text_mem[3269] = 7'h61;   // 51:0:5 'a'
+		text_mem[3270] = 7'h6E;   // 51:0:6 'n'
+		text_mem[3271] = 7'h63;   // 51:0:7 'c'
+		text_mem[3272] = 7'h65;   // 51:0:8 'e'
+		text_mem[3328] = 7'h54;   // 52:0:0 'T'
+		text_mem[3329] = 7'h6F;   // 52:0:1 'o'
+		text_mem[3330] = 7'h72;   // 52:0:2 'r'
+		text_mem[3331] = 7'h6E;   // 52:0:3 'n'
+		text_mem[3333] = 7'h53;   // 52:0:5 'S'
+		text_mem[3334] = 7'h69;   // 52:0:6 'i'
+		text_mem[3335] = 7'h6C;   // 52:0:7 'l'
+		text_mem[3336] = 7'h65;   // 52:0:8 'e'
+		text_mem[3337] = 7'h6E;   // 52:0:9 'n'
+		text_mem[3338] = 7'h63;   // 52:0:10 'c'
+		text_mem[3339] = 7'h65;   // 52:0:11 'e'
+		text_mem[3392] = 7'h41;   // 53:0:0 'A'
+		text_mem[3393] = 7'h6E;   // 53:0:1 'n'
+		text_mem[3394] = 7'h74;   // 53:0:2 't'
+		text_mem[3395] = 7'h69;   // 53:0:3 'i'
+		text_mem[3396] = 7'h71;   // 53:0:4 'q'
+		text_mem[3397] = 7'h75;   // 53:0:5 'u'
+		text_mem[3398] = 7'h65;   // 53:0:6 'e'
+		text_mem[3400] = 7'h46;   // 53:0:8 'F'
+		text_mem[3401] = 7'h61;   // 53:0:9 'a'
+		text_mem[3402] = 7'h6E;   // 53:0:10 'n'
+		text_mem[3456] = 7'h54;   // 54:0:0 'T'
+		text_mem[3457] = 7'h61;   // 54:0:1 'a'
+		text_mem[3458] = 7'h6C;   // 54:0:2 'l'
+		text_mem[3459] = 7'h6C;   // 54:0:3 'l'
+		text_mem[3461] = 7'h43;   // 54:0:5 'C'
+		text_mem[3462] = 7'h65;   // 54:0:6 'e'
+		text_mem[3463] = 7'h64;   // 54:0:7 'd'
+		text_mem[3464] = 7'h61;   // 54:0:8 'a'
+		text_mem[3465] = 7'h72;   // 54:0:9 'r'
+		text_mem[3520] = 7'h4F;   // 55:0:0 'O'
+		text_mem[3521] = 7'h72;   // 55:0:1 'r'
+		text_mem[3522] = 7'h63;   // 55:0:2 'c'
+		text_mem[3523] = 7'h68;   // 55:0:3 'h'
+		text_mem[3524] = 7'h65;   // 55:0:4 'e'
+		text_mem[3525] = 7'h73;   // 55:0:5 's'
+		text_mem[3526] = 7'h74;   // 55:0:6 't'
+		text_mem[3527] = 7'h72;   // 55:0:7 'r'
+		text_mem[3528] = 7'h61;   // 55:0:8 'a'
+		text_mem[3530] = 7'h50;   // 55:0:10 'P'
+		text_mem[3531] = 7'h72;   // 55:0:11 'r'
+		text_mem[3532] = 7'h61;   // 55:0:12 'a'
+		text_mem[3533] = 7'h63;   // 55:0:13 'c'
+		text_mem[3534] = 7'h74;   // 55:0:14 't'
+		text_mem[3535] = 7'h69;   // 55:0:15 'i'
+		text_mem[3536] = 7'h63;   // 55:0:16 'c'
+		text_mem[3537] = 7'h65;   // 55:0:17 'e'
+		text_mem[3584] = 7'h48;   // 56:0:0 'H'
+		text_mem[3585] = 7'h65;   // 56:0:1 'e'
+		text_mem[3586] = 7'h61;   // 56:0:2 'a'
+		text_mem[3587] = 7'h76;   // 56:0:3 'v'
+		text_mem[3588] = 7'h79;   // 56:0:4 'y'
+		text_mem[3590] = 7'h41;   // 56:0:6 'A'
+		text_mem[3591] = 7'h74;   // 56:0:7 't'
+		text_mem[3592] = 7'h6D;   // 56:0:8 'm'
+		text_mem[3593] = 7'h6F;   // 56:0:9 'o'
+		text_mem[3594] = 7'h73;   // 56:0:10 's'
+		text_mem[3595] = 7'h70;   // 56:0:11 'p'
+		text_mem[3596] = 7'h68;   // 56:0:12 'h'
+		text_mem[3597] = 7'h65;   // 56:0:13 'e'
+		text_mem[3598] = 7'h72;   // 56:0:14 'r'
+		text_mem[3599] = 7'h65;   // 56:0:15 'e'
+		text_mem[3648] = 7'h46;   // 57:0:0 'F'
+		text_mem[3649] = 7'h65;   // 57:0:1 'e'
+		text_mem[3650] = 7'h72;   // 57:0:2 'r'
+		text_mem[3651] = 7'h6F;   // 57:0:3 'o'
+		text_mem[3652] = 7'h63;   // 57:0:4 'c'
+		text_mem[3653] = 7'h69;   // 57:0:5 'i'
+		text_mem[3654] = 7'h6F;   // 57:0:6 'o'
+		text_mem[3655] = 7'h75;   // 57:0:7 'u'
+		text_mem[3656] = 7'h73;   // 57:0:8 's'
+		text_mem[3658] = 7'h43;   // 57:0:10 'C'
+		text_mem[3659] = 7'h6F;   // 57:0:11 'o'
+		text_mem[3660] = 7'h75;   // 57:0:12 'u'
+		text_mem[3661] = 7'h6E;   // 57:0:13 'n'
+		text_mem[3662] = 7'h74;   // 57:0:14 't'
+		text_mem[3663] = 7'h65;   // 57:0:15 'e'
+		text_mem[3664] = 7'h72;   // 57:0:16 'r'
+		text_mem[3665] = 7'h61;   // 57:0:17 'a'
+		text_mem[3666] = 7'h74;   // 57:0:18 't'
+		text_mem[3667] = 7'h74;   // 57:0:19 't'
+		text_mem[3668] = 7'h61;   // 57:0:20 'a'
+		text_mem[3669] = 7'h63;   // 57:0:21 'c'
+		text_mem[3670] = 7'h6B;   // 57:0:22 'k'
+		text_mem[3712] = 7'h44;   // 58:0:0 'D'
+		text_mem[3713] = 7'h65;   // 58:0:1 'e'
+		text_mem[3714] = 7'h73;   // 58:0:2 's'
+		text_mem[3715] = 7'h74;   // 58:0:3 't'
+		text_mem[3716] = 7'h72;   // 58:0:4 'r'
+		text_mem[3717] = 7'h75;   // 58:0:5 'u'
+		text_mem[3718] = 7'h63;   // 58:0:6 'c'
+		text_mem[3719] = 7'h74;   // 58:0:7 't'
+		text_mem[3720] = 7'h69;   // 58:0:8 'i'
+		text_mem[3721] = 7'h6F;   // 58:0:9 'o'
+		text_mem[3722] = 7'h6E;   // 58:0:10 'n'
+		text_mem[3724] = 7'h44;   // 58:0:12 'D'
+		text_mem[3725] = 7'h61;   // 58:0:13 'a'
+		text_mem[3726] = 7'h77;   // 58:0:14 'w'
+		text_mem[3727] = 7'h6E;   // 58:0:15 'n'
+		text_mem[3729] = 7'h56;   // 58:0:17 'V'
+		text_mem[3730] = 7'h69;   // 58:0:18 'i'
+		text_mem[3731] = 7'h63;   // 58:0:19 'c'
+		text_mem[3732] = 7'h74;   // 58:0:20 't'
+		text_mem[3733] = 7'h6F;   // 58:0:21 'o'
+		text_mem[3734] = 7'h72;   // 58:0:22 'r'
+		text_mem[3735] = 7'h79;   // 58:0:23 'y'
+		text_mem[3776] = 7'h54;   // 59:0:0 'T'
+		text_mem[3777] = 7'h72;   // 59:0:1 'r'
+		text_mem[3778] = 7'h65;   // 59:0:2 'e'
+		text_mem[3779] = 7'h61;   // 59:0:3 'a'
+		text_mem[3780] = 7'h73;   // 59:0:4 's'
+		text_mem[3781] = 7'h75;   // 59:0:5 'u'
+		text_mem[3782] = 7'h72;   // 59:0:6 'r'
+		text_mem[3783] = 7'h65;   // 59:0:7 'e'
+		text_mem[3785] = 7'h28;   // 59:0:9 '('
+		text_mem[3786] = 7'h55;   // 59:0:10 'U'
+		text_mem[3787] = 7'h6E;   // 59:0:11 'n'
+		text_mem[3788] = 7'h75;   // 59:0:12 'u'
+		text_mem[3789] = 7'h73;   // 59:0:13 's'
+		text_mem[3790] = 7'h65;   // 59:0:14 'e'
+		text_mem[3791] = 7'h64;   // 59:0:15 'd'
+		text_mem[3792] = 7'h29;   // 59:0:16 ')'
+		text_mem[3840] = 7'h44;   // 60:0:0 'D'
+		text_mem[3841] = 7'h65;   // 60:0:1 'e'
+		text_mem[3842] = 7'h61;   // 60:0:2 'a'
+		text_mem[3843] = 7'h72;   // 60:0:3 'r'
+		text_mem[3845] = 7'h28;   // 60:0:5 '('
+		text_mem[3846] = 7'h42;   // 60:0:6 'B'
+		text_mem[3847] = 7'h6F;   // 60:0:7 'o'
+		text_mem[3848] = 7'h73;   // 60:0:8 's'
+		text_mem[3849] = 7'h73;   // 60:0:9 's'
+		text_mem[3850] = 7'h29;   // 60:0:10 ')'
+		text_mem[3904] = 7'h4C;   // 61:0:0 'L'
+		text_mem[3905] = 7'h61;   // 61:0:1 'a'
+		text_mem[3906] = 7'h73;   // 61:0:2 's'
+		text_mem[3907] = 7'h74;   // 61:0:3 't'
+		text_mem[3909] = 7'h52;   // 61:0:5 'R'
+		text_mem[3910] = 7'h65;   // 61:0:6 'e'
+		text_mem[3911] = 7'h73;   // 61:0:7 's'
+		text_mem[3912] = 7'h6F;   // 61:0:8 'o'
+		text_mem[3913] = 7'h72;   // 61:0:9 'r'
+		text_mem[3914] = 7'h74;   // 61:0:10 't'
+		text_mem[3936] = 7'h28;   // 61:1:0 '('
+		text_mem[3937] = 7'h46;   // 61:1:1 'F'
+		text_mem[3938] = 7'h69;   // 61:1:2 'i'
+		text_mem[3939] = 7'h6E;   // 61:1:3 'n'
+		text_mem[3940] = 7'h61;   // 61:1:4 'a'
+		text_mem[3941] = 7'h6C;   // 61:1:5 'l'
+		text_mem[3943] = 7'h42;   // 61:1:7 'B'
+		text_mem[3944] = 7'h6F;   // 61:1:8 'o'
+		text_mem[3945] = 7'h73;   // 61:1:9 's'
+		text_mem[3946] = 7'h73;   // 61:1:10 's'
+		text_mem[3948] = 7'h31;   // 61:1:12 '1'
+		text_mem[3949] = 7'h29;   // 61:1:13 ')'
+		text_mem[3968] = 7'h4E;   // 62:0:0 'N'
+		text_mem[3969] = 7'h69;   // 62:0:1 'i'
+		text_mem[3970] = 7'h72;   // 62:0:2 'r'
+		text_mem[3971] = 7'h76;   // 62:0:3 'v'
+		text_mem[3972] = 7'h61;   // 62:0:4 'a'
+		text_mem[3973] = 7'h6E;   // 62:0:5 'n'
+		text_mem[3974] = 7'h61;   // 62:0:6 'a'
+		text_mem[3976] = 7'h28;   // 62:0:8 '('
+		text_mem[3977] = 7'h46;   // 62:0:9 'F'
+		text_mem[3978] = 7'h69;   // 62:0:10 'i'
+		text_mem[3979] = 7'h6E;   // 62:0:11 'n'
+		text_mem[3980] = 7'h61;   // 62:0:12 'a'
+		text_mem[3981] = 7'h6C;   // 62:0:13 'l'
+		text_mem[3983] = 7'h42;   // 62:0:15 'B'
+		text_mem[3984] = 7'h6F;   // 62:0:16 'o'
+		text_mem[3985] = 7'h73;   // 62:0:17 's'
+		text_mem[3986] = 7'h73;   // 62:0:18 's'
+		text_mem[3988] = 7'h32;   // 62:0:20 '2'
+		text_mem[3989] = 7'h29;   // 62:0:21 ')'
+		text_mem[4032] = 7'h44;   // 63:0:0 'D'
+		text_mem[4033] = 7'h65;   // 63:0:1 'e'
+		text_mem[4034] = 7'h73;   // 63:0:2 's'
+		text_mem[4035] = 7'h74;   // 63:0:3 't'
+		text_mem[4036] = 7'h72;   // 63:0:4 'r'
+		text_mem[4037] = 7'h75;   // 63:0:5 'u'
+		text_mem[4038] = 7'h63;   // 63:0:6 'c'
+		text_mem[4039] = 7'h74;   // 63:0:7 't'
+		text_mem[4040] = 7'h69;   // 63:0:8 'i'
+		text_mem[4041] = 7'h6F;   // 63:0:9 'o'
+		text_mem[4042] = 7'h6E;   // 63:0:10 'n'
+		text_mem[4044] = 7'h46;   // 63:0:12 'F'
+		text_mem[4045] = 7'h6F;   // 63:0:13 'o'
+		text_mem[4046] = 7'h72;   // 63:0:14 'r'
+		text_mem[4047] = 7'h6D;   // 63:0:15 'm'
+		text_mem[4048] = 7'h61;   // 63:0:16 'a'
+		text_mem[4049] = 7'h74;   // 63:0:17 't'
+		text_mem[4050] = 7'h69;   // 63:0:18 'i'
+		text_mem[4051] = 7'h6F;   // 63:0:19 'o'
+		text_mem[4052] = 7'h6E;   // 63:0:20 'n'
+		text_mem[4096] = 7'h41;   // 64:0:0 'A'
+		text_mem[4097] = 7'h6E;   // 64:0:1 'n'
+		text_mem[4098] = 7'h64;   // 64:0:2 'd'
+		text_mem[4099] = 7'h2E;   // 64:0:3 '.'
+		text_mem[4100] = 7'h2E;   // 64:0:4 '.'
+		text_mem[4101] = 7'h2E;   // 64:0:5 '.'
+		text_mem[4103] = 7'h28;   // 64:0:7 '('
+		text_mem[4104] = 7'h45;   // 64:0:8 'E'
+		text_mem[4105] = 7'h6E;   // 64:0:9 'n'
+		text_mem[4106] = 7'h64;   // 64:0:10 'd'
+		text_mem[4107] = 7'h69;   // 64:0:11 'i'
+		text_mem[4108] = 7'h6E;   // 64:0:12 'n'
+		text_mem[4109] = 7'h67;   // 64:0:13 'g'
+		text_mem[4111] = 7'h31;   // 64:0:15 '1'
+		text_mem[4112] = 7'h29;   // 64:0:16 ')'
+		text_mem[4160] = 7'h54;   // 65:0:0 'T'
+		text_mem[4161] = 7'h68;   // 65:0:1 'h'
+		text_mem[4162] = 7'h61;   // 65:0:2 'a'
+		text_mem[4163] = 7'h74;   // 65:0:3 't'
+		text_mem[4164] = 7'h27;   // 65:0:4 '''
+		text_mem[4165] = 7'h73;   // 65:0:5 's'
+		text_mem[4167] = 7'h69;   // 65:0:7 'i'
+		text_mem[4168] = 7'h74;   // 65:0:8 't'
+		text_mem[4170] = 7'h28;   // 65:0:10 '('
+		text_mem[4171] = 7'h45;   // 65:0:11 'E'
+		text_mem[4172] = 7'h6E;   // 65:0:12 'n'
+		text_mem[4173] = 7'h64;   // 65:0:13 'd'
+		text_mem[4174] = 7'h69;   // 65:0:14 'i'
+		text_mem[4175] = 7'h6E;   // 65:0:15 'n'
+		text_mem[4176] = 7'h67;   // 65:0:16 'g'
+		text_mem[4178] = 7'h32;   // 65:0:18 '2'
+		text_mem[4179] = 7'h29;   // 65:0:19 ')'
+		text_mem[4224] = 7'h53;   // 66:0:0 'S'
+		text_mem[4225] = 7'h61;   // 66:0:1 'a'
+		text_mem[4226] = 7'h64;   // 66:0:2 'd'
+		text_mem[4227] = 7'h6E;   // 66:0:3 'n'
+		text_mem[4228] = 7'h65;   // 66:0:4 'e'
+		text_mem[4229] = 7'h73;   // 66:0:5 's'
+		text_mem[4230] = 7'h73;   // 66:0:6 's'
+		text_mem[4232] = 7'h28;   // 66:0:8 '('
+		text_mem[4233] = 7'h45;   // 66:0:9 'E'
+		text_mem[4234] = 7'h6E;   // 66:0:10 'n'
+		text_mem[4235] = 7'h64;   // 66:0:11 'd'
+		text_mem[4236] = 7'h69;   // 66:0:12 'i'
+		text_mem[4237] = 7'h6E;   // 66:0:13 'n'
+		text_mem[4238] = 7'h67;   // 66:0:14 'g'
+		text_mem[4240] = 7'h33;   // 66:0:16 '3'
+		text_mem[4241] = 7'h29;   // 66:0:17 ')'
+		text_mem[4288] = 7'h47;   // 67:0:0 'G'
+		text_mem[4289] = 7'h65;   // 67:0:1 'e'
+		text_mem[4290] = 7'h6D;   // 67:0:2 'm'
+		text_mem[4292] = 7'h6F;   // 67:0:4 'o'
+		text_mem[4293] = 7'h66;   // 67:0:5 'f'
+		text_mem[4295] = 7'h48;   // 67:0:7 'H'
+		text_mem[4296] = 7'h6F;   // 67:0:8 'o'
+		text_mem[4297] = 7'h70;   // 67:0:9 'p'
+		text_mem[4298] = 7'h65;   // 67:0:10 'e'
+		text_mem[4300] = 7'h28;   // 67:0:12 '('
+		text_mem[4301] = 7'h54;   // 67:0:13 'T'
+		text_mem[4302] = 7'h69;   // 67:0:14 'i'
+		text_mem[4303] = 7'h74;   // 67:0:15 't'
+		text_mem[4304] = 7'h6C;   // 67:0:16 'l'
+		text_mem[4305] = 7'h65;   // 67:0:17 'e'
+		text_mem[4306] = 7'h29;   // 67:0:18 ')'
+		text_mem[4352] = 7'h42;   // 68:0:0 'B'
+		text_mem[4353] = 7'h61;   // 68:0:1 'a'
+		text_mem[4354] = 7'h64;   // 68:0:2 'd'
+		text_mem[4356] = 7'h61;   // 68:0:4 'a'
+		text_mem[4357] = 7'h73;   // 68:0:5 's'
+		text_mem[4359] = 7'h6D;   // 68:0:7 'm'
+		text_mem[4360] = 7'h65;   // 68:0:8 'e'
+		text_mem[4361] = 7'h2C;   // 68:0:9 ','
+		text_mem[4363] = 7'h61;   // 68:0:11 'a'
+		text_mem[4364] = 7'h72;   // 68:0:12 'r'
+		text_mem[4365] = 7'h65;   // 68:0:13 'e'
+		text_mem[4366] = 7'h6E;   // 68:0:14 'n'
+		text_mem[4367] = 7'h27;   // 68:0:15 '''
+		text_mem[4368] = 7'h74;   // 68:0:16 't'
+		text_mem[4370] = 7'h79;   // 68:0:18 'y'
+		text_mem[4371] = 7'h6F;   // 68:0:19 'o'
+		text_mem[4372] = 7'h75;   // 68:0:20 'u'
+		text_mem[4374] = 7'h3F;   // 68:0:22 '?'
+		text_mem[4416] = 7'h53;   // 69:0:0 'S'
+		text_mem[4417] = 7'h69;   // 69:0:1 'i'
+		text_mem[4418] = 7'h67;   // 69:0:2 'g'
+		text_mem[4419] = 7'h6E;   // 69:0:3 'n'
+		text_mem[4420] = 7'h73;   // 69:0:4 's'
+		text_mem[4422] = 7'h6F;   // 69:0:6 'o'
+		text_mem[4423] = 7'h66;   // 69:0:7 'f'
+		text_mem[4425] = 7'h52;   // 69:0:9 'R'
+		text_mem[4426] = 7'h75;   // 69:0:10 'u'
+		text_mem[4427] = 7'h69;   // 69:0:11 'i'
+		text_mem[4428] = 7'h6E;   // 69:0:12 'n'
+		text_mem[4480] = 7'h54;   // 70:0:0 'T'
+		text_mem[4481] = 7'h72;   // 70:0:1 'r'
+		text_mem[4482] = 7'h61;   // 70:0:2 'a'
+		text_mem[4483] = 7'h70;   // 70:0:3 'p'
+		text_mem[4485] = 7'h32;   // 70:0:5 '2'
+		text_mem[4544] = 7'h54;   // 71:0:0 'T'
+		text_mem[4545] = 7'h68;   // 71:0:1 'h'
+		text_mem[4546] = 7'h65;   // 71:0:2 'e'
+		text_mem[4548] = 7'h45;   // 71:0:4 'E'
+		text_mem[4549] = 7'h6E;   // 71:0:5 'n'
+		text_mem[4550] = 7'h64;   // 71:0:6 'd'
+		text_mem[4551] = 7'h69;   // 71:0:7 'i'
+		text_mem[4552] = 7'h6E;   // 71:0:8 'n'
+		text_mem[4553] = 7'h67;   // 71:0:9 'g'
+		text_mem[4555] = 7'h6F;   // 71:0:11 'o'
+		text_mem[4556] = 7'h66;   // 71:0:12 'f'
+		text_mem[4558] = 7'h47;   // 71:0:14 'G'
+		text_mem[4559] = 7'h75;   // 71:0:15 'u'
+		text_mem[4560] = 7'h6E;   // 71:0:16 'n'
+		text_mem[4561] = 7'h62;   // 71:0:17 'b'
+		text_mem[4562] = 7'h69;   // 71:0:18 'i'
+		text_mem[4563] = 7'h72;   // 71:0:19 'r'
+		text_mem[4564] = 7'h64;   // 71:0:20 'd'
+		text_mem[4566] = 7'h44;   // 71:0:22 'D'
+		text_mem[4608] = 7'h44;   // 72:0:0 'D'
+		text_mem[4609] = 7'h69;   // 72:0:1 'i'
+		text_mem[4610] = 7'h73;   // 72:0:2 's'
+		text_mem[4611] = 7'h63;   // 72:0:3 'c'
+		text_mem[4612] = 7'h6F;   // 72:0:4 'o'
+		text_mem[4613] = 7'h76;   // 72:0:5 'v'
+		text_mem[4614] = 7'h65;   // 72:0:6 'e'
+		text_mem[4615] = 7'h72;   // 72:0:7 'r'
+		text_mem[4617] = 7'h74;   // 72:0:9 't'
+		text_mem[4618] = 7'h68;   // 72:0:10 'h'
+		text_mem[4619] = 7'h65;   // 72:0:11 'e'
+		text_mem[4621] = 7'h44;   // 72:0:13 'D'
+		text_mem[4622] = 7'h72;   // 72:0:14 'r'
+		text_mem[4623] = 7'h65;   // 72:0:15 'e'
+		text_mem[4624] = 7'h61;   // 72:0:16 'a'
+		text_mem[4625] = 7'h6D;   // 72:0:17 'm'
+		text_mem[4672] = 7'h57;   // 73:0:0 'W'
+		text_mem[4673] = 7'h65;   // 73:0:1 'e'
+		text_mem[4675] = 7'h64;   // 73:0:3 'd'
+		text_mem[4676] = 7'h69;   // 73:0:4 'i'
+		text_mem[4677] = 7'h64;   // 73:0:5 'd'
+		text_mem[4679] = 7'h69;   // 73:0:7 'i'
+		text_mem[4680] = 7'h74;   // 73:0:8 't'
+		text_mem[4736] = 7'h44;   // 74:0:0 'D'
+		text_mem[4737] = 7'h72;   // 74:0:1 'r'
+		text_mem[4738] = 7'h65;   // 74:0:2 'e'
+		text_mem[4739] = 7'h61;   // 74:0:3 'a'
+		text_mem[4740] = 7'h6D;   // 74:0:4 'm'
+		text_mem[4741] = 7'h69;   // 74:0:5 'i'
+		text_mem[4742] = 7'h6E;   // 74:0:6 'n'
+		text_mem[4743] = 7'h27;   // 74:0:7 '''
+		text_mem[4745] = 7'h41;   // 74:0:9 'A'
+		text_mem[4746] = 7'h67;   // 74:0:10 'g'
+		text_mem[4747] = 7'h61;   // 74:0:11 'a'
+		text_mem[4748] = 7'h69;   // 74:0:12 'i'
+		text_mem[4749] = 7'h6E;   // 74:0:13 'n'
+		text_mem[4800] = 7'h42;   // 75:0:0 'B'
+		text_mem[4801] = 7'h61;   // 75:0:1 'a'
+		text_mem[4802] = 7'h63;   // 75:0:2 'c'
+		text_mem[4803] = 7'h6B;   // 75:0:3 'k'
+		text_mem[4804] = 7'h73;   // 75:0:4 's'
+		text_mem[4805] = 7'h74;   // 75:0:5 't'
+		text_mem[4806] = 7'h61;   // 75:0:6 'a'
+		text_mem[4807] = 7'h72;   // 75:0:7 'r'
+		text_mem[4808] = 7'h27;   // 75:0:8 '''
+		text_mem[4809] = 7'h73;   // 75:0:9 's'
+		text_mem[4811] = 7'h46;   // 75:0:11 'F'
+		text_mem[4812] = 7'h6F;   // 75:0:12 'o'
+		text_mem[4813] = 7'h72;   // 75:0:13 'r'
+		text_mem[4814] = 7'h74;   // 75:0:14 't'
+		text_mem[4815] = 7'h72;   // 75:0:15 'r'
+		text_mem[4816] = 7'h65;   // 75:0:16 'e'
+		text_mem[4817] = 7'h73;   // 75:0:17 's'
+		text_mem[4818] = 7'h73;   // 75:0:18 's'
+		text_mem[4864] = 7'h50;   // 76:0:0 'P'
+		text_mem[4865] = 7'h6F;   // 76:0:1 'o'
+		text_mem[4866] = 7'h69;   // 76:0:2 'i'
+		text_mem[4867] = 7'h6E;   // 76:0:3 'n'
+		text_mem[4868] = 7'h74;   // 76:0:4 't'
+		text_mem[4869] = 7'h65;   // 76:0:5 'e'
+		text_mem[4870] = 7'h64;   // 76:0:6 'd'
+		text_mem[4872] = 7'h53;   // 76:0:8 'S'
+		text_mem[4873] = 7'h71;   // 76:0:9 'q'
+		text_mem[4874] = 7'h75;   // 76:0:10 'u'
+		text_mem[4875] = 7'h61;   // 76:0:11 'a'
+		text_mem[4876] = 7'h72;   // 76:0:12 'r'
+		text_mem[4877] = 7'h65;   // 76:0:13 'e'
+		text_mem[4928] = 7'h54;   // 77:0:0 'T'
+		text_mem[4929] = 7'h72;   // 77:0:1 'r'
+		text_mem[4930] = 7'h69;   // 77:0:2 'i'
+		text_mem[4931] = 7'h63;   // 77:0:3 'c'
+		text_mem[4932] = 7'h6B;   // 77:0:4 'k'
+		text_mem[4934] = 7'h54;   // 77:0:6 'T'
+		text_mem[4935] = 7'h72;   // 77:0:7 'r'
+		text_mem[4936] = 7'h61;   // 77:0:8 'a'
+		text_mem[4937] = 7'h6D;   // 77:0:9 'm'
+		text_mem[4938] = 7'h70;   // 77:0:10 'p'
+		text_mem[4940] = 7'h54;   // 77:0:12 'T'
+		text_mem[4941] = 7'h72;   // 77:0:13 'r'
+		text_mem[4942] = 7'h61;   // 77:0:14 'a'
+		text_mem[4943] = 7'h69;   // 77:0:15 'i'
+		text_mem[4944] = 7'h6E;   // 77:0:16 'n'
+		text_mem[4992] = 7'h53;   // 78:0:0 'S'
+		text_mem[4993] = 7'h68;   // 78:0:1 'h'
+		text_mem[4994] = 7'h6F;   // 78:0:2 'o'
+		text_mem[4995] = 7'h74;   // 78:0:3 't'
+		text_mem[4997] = 7'h69;   // 78:0:5 'i'
+		text_mem[4998] = 7'h6E;   // 78:0:6 'n'
+		text_mem[5000] = 7'h74;   // 78:0:8 't'
+		text_mem[5001] = 7'h68;   // 78:0:9 'h'
+		text_mem[5002] = 7'h65;   // 78:0:10 'e'
+		text_mem[5004] = 7'h55;   // 78:0:12 'U'
+		text_mem[5005] = 7'h6E;   // 78:0:13 'n'
+		text_mem[5006] = 7'h64;   // 78:0:14 'd'
+		text_mem[5007] = 7'h65;   // 78:0:15 'e'
+		text_mem[5008] = 7'h72;   // 78:0:16 'r'
+		text_mem[5009] = 7'h67;   // 78:0:17 'g'
+		text_mem[5010] = 7'h72;   // 78:0:18 'r'
+		text_mem[5011] = 7'h6F;   // 78:0:19 'o'
+		text_mem[5012] = 7'h75;   // 78:0:20 'u'
+		text_mem[5013] = 7'h6E;   // 78:0:21 'n'
+		text_mem[5014] = 7'h64;   // 78:0:22 'd'
+		text_mem[5056] = 7'h55;   // 79:0:0 'U'
+		text_mem[5057] = 7'h6E;   // 79:0:1 'n'
+		text_mem[5058] = 7'h6B;   // 79:0:2 'k'
+		text_mem[5059] = 7'h6E;   // 79:0:3 'n'
+		text_mem[5060] = 7'h6F;   // 79:0:4 'o'
+		text_mem[5061] = 7'h77;   // 79:0:5 'w'
+		text_mem[5062] = 7'h6E;   // 79:0:6 'n'
+		text_mem[5064] = 7'h4F;   // 79:0:8 'O'
+		text_mem[5065] = 7'h62;   // 79:0:9 'b'
+		text_mem[5066] = 7'h6A;   // 79:0:10 'j'
+		text_mem[5067] = 7'h65;   // 79:0:11 'e'
+		text_mem[5068] = 7'h63;   // 79:0:12 'c'
+		text_mem[5069] = 7'h74;   // 79:0:13 't'
+		text_mem[5070] = 7'h73;   // 79:0:14 's'
+		text_mem[5120] = 7'h4D;   // 80:0:0 'M'
+		text_mem[5121] = 7'h79;   // 80:0:1 'y'
+		text_mem[5122] = 7'h73;   // 80:0:2 's'
+		text_mem[5123] = 7'h74;   // 80:0:3 't'
+		text_mem[5124] = 7'h65;   // 80:0:4 'e'
+		text_mem[5125] = 7'h72;   // 80:0:5 'r'
+		text_mem[5126] = 7'h79;   // 80:0:6 'y'
+		text_mem[5128] = 7'h43;   // 80:0:8 'C'
+		text_mem[5129] = 7'h69;   // 80:0:9 'i'
+		text_mem[5130] = 7'h72;   // 80:0:10 'r'
+		text_mem[5131] = 7'h63;   // 80:0:11 'c'
+		text_mem[5132] = 7'h6C;   // 80:0:12 'l'
+		text_mem[5133] = 7'h65;   // 80:0:13 'e'
+		text_mem[5184] = 7'h54;   // 81:0:0 'T'
+		text_mem[5185] = 7'h68;   // 81:0:1 'h'
+		text_mem[5186] = 7'h65;   // 81:0:2 'e'
+		text_mem[5188] = 7'h54;   // 81:0:4 'T'
+		text_mem[5189] = 7'h72;   // 81:0:5 'r'
+		text_mem[5190] = 7'h61;   // 81:0:6 'a'
+		text_mem[5191] = 7'h70;   // 81:0:7 'p'
+		text_mem[5193] = 7'h66;   // 81:0:9 'f'
+		text_mem[5194] = 7'h72;   // 81:0:10 'r'
+		text_mem[5195] = 7'h6F;   // 81:0:11 'o'
+		text_mem[5196] = 7'h6D;   // 81:0:12 'm'
+		text_mem[5198] = 7'h74;   // 81:0:14 't'
+		text_mem[5199] = 7'h68;   // 81:0:15 'h'
+		text_mem[5200] = 7'h65;   // 81:0:16 'e'
+		text_mem[5202] = 7'h41;   // 81:0:18 'A'
+		text_mem[5203] = 7'h6E;   // 81:0:19 'n'
+		text_mem[5204] = 7'h63;   // 81:0:20 'c'
+		text_mem[5205] = 7'h69;   // 81:0:21 'i'
+		text_mem[5206] = 7'h65;   // 81:0:22 'e'
+		text_mem[5207] = 7'h6E;   // 81:0:23 'n'
+		text_mem[5208] = 7'h74;   // 81:0:24 't'
+		text_mem[5248] = 7'h43;   // 82:0:0 'C'
+		text_mem[5249] = 7'h68;   // 82:0:1 'h'
+		text_mem[5250] = 7'h61;   // 82:0:2 'a'
+		text_mem[5251] = 7'h73;   // 82:0:3 's'
+		text_mem[5252] = 7'h65;   // 82:0:4 'e'
+		text_mem[5254] = 7'h74;   // 82:0:6 't'
+		text_mem[5255] = 7'h68;   // 82:0:7 'h'
+		text_mem[5256] = 7'h65;   // 82:0:8 'e'
+		text_mem[5258] = 7'h43;   // 82:0:10 'C'
+		text_mem[5259] = 7'h61;   // 82:0:11 'a'
+		text_mem[5260] = 7'h73;   // 82:0:12 's'
+		text_mem[5261] = 7'h65;   // 82:0:13 'e'
+		text_mem[5312] = 7'h48;   // 83:0:0 'H'
+		text_mem[5313] = 7'h69;   // 83:0:1 'i'
+		text_mem[5314] = 7'h67;   // 83:0:2 'g'
+		text_mem[5315] = 7'h68;   // 83:0:3 'h'
+		text_mem[5317] = 7'h45;   // 83:0:5 'E'
+		text_mem[5318] = 7'h6E;   // 83:0:6 'n'
+		text_mem[5319] = 7'h65;   // 83:0:7 'e'
+		text_mem[5320] = 7'h72;   // 83:0:8 'r'
+		text_mem[5321] = 7'h67;   // 83:0:9 'g'
+		text_mem[5322] = 7'h79;   // 83:0:10 'y'
+		text_mem[5376] = 7'h52;   // 84:0:0 'R'
+		text_mem[5377] = 7'h65;   // 84:0:1 'e'
+		text_mem[5378] = 7'h62;   // 84:0:2 'b'
+		text_mem[5379] = 7'h6F;   // 84:0:3 'o'
+		text_mem[5380] = 7'h72;   // 84:0:4 'r'
+		text_mem[5381] = 7'h6E;   // 84:0:5 'n'
+		text_mem[5440] = 7'h54;   // 85:0:0 'T'
+		text_mem[5441] = 7'h68;   // 85:0:1 'h'
+		text_mem[5442] = 7'h65;   // 85:0:2 'e'
+		text_mem[5444] = 7'h45;   // 85:0:4 'E'
+		text_mem[5445] = 7'h6E;   // 85:0:5 'n'
+		text_mem[5446] = 7'h64;   // 85:0:6 'd'
+		text_mem[5447] = 7'h69;   // 85:0:7 'i'
+		text_mem[5448] = 7'h6E;   // 85:0:8 'n'
+		text_mem[5449] = 7'h67;   // 85:0:9 'g'
+		text_mem[5451] = 7'h6F;   // 85:0:11 'o'
+		text_mem[5452] = 7'h66;   // 85:0:12 'f'
+		text_mem[5454] = 7'h47;   // 85:0:14 'G'
+		text_mem[5455] = 7'h75;   // 85:0:15 'u'
+		text_mem[5456] = 7'h6E;   // 85:0:16 'n'
+		text_mem[5457] = 7'h62;   // 85:0:17 'b'
+		text_mem[5458] = 7'h69;   // 85:0:18 'i'
+		text_mem[5459] = 7'h72;   // 85:0:19 'r'
+		text_mem[5460] = 7'h64;   // 85:0:20 'd'
+		text_mem[5462] = 7'h41;   // 85:0:22 'A'
+		text_mem[5504] = 7'h54;   // 86:0:0 'T'
+		text_mem[5505] = 7'h68;   // 86:0:1 'h'
+		text_mem[5506] = 7'h65;   // 86:0:2 'e'
+		text_mem[5508] = 7'h45;   // 86:0:4 'E'
+		text_mem[5509] = 7'h6E;   // 86:0:5 'n'
+		text_mem[5510] = 7'h64;   // 86:0:6 'd'
+		text_mem[5511] = 7'h69;   // 86:0:7 'i'
+		text_mem[5512] = 7'h6E;   // 86:0:8 'n'
+		text_mem[5513] = 7'h67;   // 86:0:9 'g'
+		text_mem[5515] = 7'h6F;   // 86:0:11 'o'
+		text_mem[5516] = 7'h66;   // 86:0:12 'f'
+		text_mem[5518] = 7'h47;   // 86:0:14 'G'
+		text_mem[5519] = 7'h75;   // 86:0:15 'u'
+		text_mem[5520] = 7'h6E;   // 86:0:16 'n'
+		text_mem[5521] = 7'h62;   // 86:0:17 'b'
+		text_mem[5522] = 7'h69;   // 86:0:18 'i'
+		text_mem[5523] = 7'h72;   // 86:0:19 'r'
+		text_mem[5524] = 7'h64;   // 86:0:20 'd'
+		text_mem[5526] = 7'h42;   // 86:0:22 'B'
+		text_mem[5568] = 7'h54;   // 87:0:0 'T'
+		text_mem[5569] = 7'h68;   // 87:0:1 'h'
+		text_mem[5570] = 7'h65;   // 87:0:2 'e'
+		text_mem[5572] = 7'h45;   // 87:0:4 'E'
+		text_mem[5573] = 7'h6E;   // 87:0:5 'n'
+		text_mem[5574] = 7'h64;   // 87:0:6 'd'
+		text_mem[5575] = 7'h69;   // 87:0:7 'i'
+		text_mem[5576] = 7'h6E;   // 87:0:8 'n'
+		text_mem[5577] = 7'h67;   // 87:0:9 'g'
+		text_mem[5579] = 7'h6F;   // 87:0:11 'o'
+		text_mem[5580] = 7'h66;   // 87:0:12 'f'
+		text_mem[5582] = 7'h47;   // 87:0:14 'G'
+		text_mem[5583] = 7'h75;   // 87:0:15 'u'
+		text_mem[5584] = 7'h6E;   // 87:0:16 'n'
+		text_mem[5585] = 7'h62;   // 87:0:17 'b'
+		text_mem[5586] = 7'h69;   // 87:0:18 'i'
+		text_mem[5587] = 7'h72;   // 87:0:19 'r'
+		text_mem[5588] = 7'h64;   // 87:0:20 'd'
+		text_mem[5590] = 7'h43;   // 87:0:22 'C'
+		text_mem[5632] = 7'h41;   // 88:0:0 'A'
+		text_mem[5633] = 7'h71;   // 88:0:1 'q'
+		text_mem[5634] = 7'h75;   // 88:0:2 'u'
+		text_mem[5635] = 7'h61;   // 88:0:3 'a'
+		text_mem[5637] = 7'h42;   // 88:0:5 'B'
+		text_mem[5638] = 7'h6C;   // 88:0:6 'l'
+		text_mem[5639] = 7'h75;   // 88:0:7 'u'
+		text_mem[5640] = 7'h65;   // 88:0:8 'e'
+		text_mem[5696] = 7'h4B;   // 89:0:0 'K'
+		text_mem[5697] = 7'h61;   // 89:0:1 'a'
+		text_mem[5698] = 7'h72;   // 89:0:2 'r'
+		text_mem[5699] = 7'h61;   // 89:0:3 'a'
+		text_mem[5700] = 7'h74;   // 89:0:4 't'
+		text_mem[5701] = 7'h65;   // 89:0:5 'e'
+		text_mem[5702] = 7'h64;   // 89:0:6 'd'
+		text_mem[5703] = 7'h6F;   // 89:0:7 'o'
+		text_mem[5760] = 7'h43;   // 90:0:0 'C'
+		text_mem[5761] = 7'h79;   // 90:0:1 'y'
+		text_mem[5762] = 7'h62;   // 90:0:2 'b'
+		text_mem[5763] = 7'h6F;   // 90:0:3 'o'
+		text_mem[5764] = 7'h72;   // 90:0:4 'r'
+		text_mem[5765] = 7'h67;   // 90:0:5 'g'
+		text_mem[5767] = 7'h28;   // 90:0:7 '('
+		text_mem[5768] = 7'h4D;   // 90:0:8 'M'
+		text_mem[5769] = 7'h61;   // 90:0:9 'a'
+		text_mem[5770] = 7'h69;   // 90:0:10 'i'
+		text_mem[5771] = 7'h6E;   // 90:0:11 'n'
+		text_mem[5773] = 7'h54;   // 90:0:13 'T'
+		text_mem[5774] = 7'h68;   // 90:0:14 'h'
+		text_mem[5775] = 7'h65;   // 90:0:15 'e'
+		text_mem[5776] = 7'h6D;   // 90:0:16 'm'
+		text_mem[5777] = 7'h65;   // 90:0:17 'e'
+		text_mem[5778] = 7'h29;   // 90:0:18 ')'
+		text_mem[5824] = 7'h42;   // 91:0:0 'B'
+		text_mem[5825] = 7'h6F;   // 91:0:1 'o'
+		text_mem[5826] = 7'h78;   // 91:0:2 'x'
+		text_mem[5827] = 7'h69;   // 91:0:3 'i'
+		text_mem[5828] = 7'h6E;   // 91:0:4 'n'
+		text_mem[5829] = 7'h67;   // 91:0:5 'g'
+		text_mem[5831] = 7'h54;   // 91:0:7 'T'
+		text_mem[5832] = 7'h68;   // 91:0:8 'h'
+		text_mem[5833] = 7'h65;   // 91:0:9 'e'
+		text_mem[5834] = 7'h6D;   // 91:0:10 'm'
+		text_mem[5835] = 7'h65;   // 91:0:11 'e'
+		text_mem[5888] = 7'h4D;   // 92:0:0 'M'
+		text_mem[5889] = 7'h75;   // 92:0:1 'u'
+		text_mem[5890] = 7'h61;   // 92:0:2 'a'
+		text_mem[5891] = 7'h79;   // 92:0:3 'y'
+		text_mem[5893] = 7'h54;   // 92:0:5 'T'
+		text_mem[5894] = 7'h68;   // 92:0:6 'h'
+		text_mem[5895] = 7'h61;   // 92:0:7 'a'
+		text_mem[5896] = 7'h69;   // 92:0:8 'i'
+		text_mem[5898] = 7'h54;   // 92:0:10 'T'
+		text_mem[5899] = 7'h68;   // 92:0:11 'h'
+		text_mem[5900] = 7'h65;   // 92:0:12 'e'
+		text_mem[5901] = 7'h6D;   // 92:0:13 'm'
+		text_mem[5902] = 7'h65;   // 92:0:14 'e'
+		text_mem[5952] = 7'h53;   // 93:0:0 'S'
+		text_mem[5953] = 7'h75;   // 93:0:1 'u'
+		text_mem[5954] = 7'h6D;   // 93:0:2 'm'
+		text_mem[5955] = 7'h6F;   // 93:0:3 'o'
+		text_mem[5957] = 7'h54;   // 93:0:5 'T'
+		text_mem[5958] = 7'h68;   // 93:0:6 'h'
+		text_mem[5959] = 7'h65;   // 93:0:7 'e'
+		text_mem[5960] = 7'h6D;   // 93:0:8 'm'
+		text_mem[5961] = 7'h65;   // 93:0:9 'e'
+		text_mem[6016] = 7'h43;   // 94:0:0 'C'
+		text_mem[6017] = 7'h6F;   // 94:0:1 'o'
+		text_mem[6018] = 7'h6D;   // 94:0:2 'm'
+		text_mem[6019] = 7'h6D;   // 94:0:3 'm'
+		text_mem[6020] = 7'h61;   // 94:0:4 'a'
+		text_mem[6021] = 7'h6E;   // 94:0:5 'n'
+		text_mem[6022] = 7'h64;   // 94:0:6 'd'
+		text_mem[6023] = 7'h6F;   // 94:0:7 'o'
+		text_mem[6025] = 7'h53;   // 94:0:9 'S'
+		text_mem[6026] = 7'h61;   // 94:0:10 'a'
+		text_mem[6027] = 7'h6D;   // 94:0:11 'm'
+		text_mem[6028] = 7'h62;   // 94:0:12 'b'
+		text_mem[6029] = 7'h6F;   // 94:0:13 'o'
+		text_mem[6031] = 7'h54;   // 94:0:15 'T'
+		text_mem[6032] = 7'h68;   // 94:0:16 'h'
+		text_mem[6033] = 7'h65;   // 94:0:17 'e'
+		text_mem[6034] = 7'h6D;   // 94:0:18 'm'
+		text_mem[6035] = 7'h65;   // 94:0:19 'e'
+		text_mem[6080] = 7'h47;   // 95:0:0 'G'
+		text_mem[6081] = 7'h69;   // 95:0:1 'i'
+		text_mem[6082] = 7'h72;   // 95:0:2 'r'
+		text_mem[6083] = 7'h6C;   // 95:0:3 'l'
+		text_mem[6084] = 7'h73;   // 95:0:4 's'
+		text_mem[6086] = 7'h6F;   // 95:0:6 'o'
+		text_mem[6087] = 7'h6E;   // 95:0:7 'n'
+		text_mem[6089] = 7'h52;   // 95:0:9 'R'
+		text_mem[6090] = 7'h69;   // 95:0:10 'i'
+		text_mem[6091] = 7'h6E;   // 95:0:11 'n'
+		text_mem[6092] = 7'h67;   // 95:0:12 'g'
+		text_mem[6144] = 7'h4D;   // 96:0:0 'M'
+		text_mem[6145] = 7'h72;   // 96:0:1 'r'
+		text_mem[6147] = 7'h42;   // 96:0:3 'B'
+		text_mem[6148] = 7'h65;   // 96:0:4 'e'
+		text_mem[6149] = 7'h61;   // 96:0:5 'a'
+		text_mem[6150] = 7'h72;   // 96:0:6 'r'
+		text_mem[6152] = 7'h28;   // 96:0:8 '('
+		text_mem[6153] = 7'h46;   // 96:0:9 'F'
+		text_mem[6154] = 7'h69;   // 96:0:10 'i'
+		text_mem[6155] = 7'h6E;   // 96:0:11 'n'
+		text_mem[6156] = 7'h61;   // 96:0:12 'a'
+		text_mem[6157] = 7'h6C;   // 96:0:13 'l'
+		text_mem[6159] = 7'h53;   // 96:0:15 'S'
+		text_mem[6160] = 7'h74;   // 96:0:16 't'
+		text_mem[6161] = 7'h61;   // 96:0:17 'a'
+		text_mem[6162] = 7'h67;   // 96:0:18 'g'
+		text_mem[6163] = 7'h65;   // 96:0:19 'e'
+		text_mem[6164] = 7'h29;   // 96:0:20 ')'
+		text_mem[6208] = 7'h43;   // 97:0:0 'C'
+		text_mem[6209] = 7'h79;   // 97:0:1 'y'
+		text_mem[6210] = 7'h62;   // 97:0:2 'b'
+		text_mem[6211] = 7'h6F;   // 97:0:3 'o'
+		text_mem[6212] = 7'h72;   // 97:0:4 'r'
+		text_mem[6213] = 7'h67;   // 97:0:5 'g'
+		text_mem[6215] = 7'h32;   // 97:0:7 '2'
+		text_mem[6217] = 7'h28;   // 97:0:9 '('
+		text_mem[6218] = 7'h4D;   // 97:0:10 'M'
+		text_mem[6219] = 7'h61;   // 97:0:11 'a'
+		text_mem[6220] = 7'h69;   // 97:0:12 'i'
+		text_mem[6221] = 7'h6E;   // 97:0:13 'n'
+		text_mem[6223] = 7'h54;   // 97:0:15 'T'
+		text_mem[6224] = 7'h68;   // 97:0:16 'h'
+		text_mem[6225] = 7'h65;   // 97:0:17 'e'
+		text_mem[6226] = 7'h6D;   // 97:0:18 'm'
+		text_mem[6227] = 7'h65;   // 97:0:19 'e'
+		text_mem[6228] = 7'h29;   // 97:0:20 ')'
+		text_mem[6272] = 7'h43;   // 98:0:0 'C'
+		text_mem[6273] = 7'h68;   // 98:0:1 'h'
+		text_mem[6274] = 7'h61;   // 98:0:2 'a'
+		text_mem[6275] = 7'h72;   // 98:0:3 'r'
+		text_mem[6276] = 7'h61;   // 98:0:4 'a'
+		text_mem[6277] = 7'h63;   // 98:0:5 'c'
+		text_mem[6278] = 7'h74;   // 98:0:6 't'
+		text_mem[6279] = 7'h65;   // 98:0:7 'e'
+		text_mem[6280] = 7'h72;   // 98:0:8 'r'
+		text_mem[6282] = 7'h53;   // 98:0:10 'S'
+		text_mem[6283] = 7'h65;   // 98:0:11 'e'
+		text_mem[6284] = 7'h6C;   // 98:0:12 'l'
+		text_mem[6285] = 7'h65;   // 98:0:13 'e'
+		text_mem[6286] = 7'h63;   // 98:0:14 'c'
+		text_mem[6287] = 7'h74;   // 98:0:15 't'
+		text_mem[6289] = 7'h2F;   // 98:0:17 '/'
+		text_mem[6304] = 7'h52;   // 98:1:0 'R'
+		text_mem[6305] = 7'h61;   // 98:1:1 'a'
+		text_mem[6306] = 7'h6E;   // 98:1:2 'n'
+		text_mem[6307] = 7'h6B;   // 98:1:3 'k'
+		text_mem[6308] = 7'h69;   // 98:1:4 'i'
+		text_mem[6309] = 7'h6E;   // 98:1:5 'n'
+		text_mem[6310] = 7'h67;   // 98:1:6 'g'
+		text_mem[6336] = 7'h43;   // 99:0:0 'C'
+		text_mem[6337] = 7'h68;   // 99:0:1 'h'
+		text_mem[6338] = 7'h61;   // 99:0:2 'a'
+		text_mem[6339] = 7'h72;   // 99:0:3 'r'
+		text_mem[6340] = 7'h61;   // 99:0:4 'a'
+		text_mem[6341] = 7'h63;   // 99:0:5 'c'
+		text_mem[6342] = 7'h74;   // 99:0:6 't'
+		text_mem[6343] = 7'h65;   // 99:0:7 'e'
+		text_mem[6344] = 7'h72;   // 99:0:8 'r'
+		text_mem[6346] = 7'h53;   // 99:0:10 'S'
+		text_mem[6347] = 7'h65;   // 99:0:11 'e'
+		text_mem[6348] = 7'h6C;   // 99:0:12 'l'
+		text_mem[6349] = 7'h65;   // 99:0:13 'e'
+		text_mem[6350] = 7'h63;   // 99:0:14 'c'
+		text_mem[6351] = 7'h74;   // 99:0:15 't'
+		text_mem[6353] = 7'h2F;   // 99:0:17 '/'
+		text_mem[6368] = 7'h52;   // 99:1:0 'R'
+		text_mem[6369] = 7'h61;   // 99:1:1 'a'
+		text_mem[6370] = 7'h6E;   // 99:1:2 'n'
+		text_mem[6371] = 7'h6B;   // 99:1:3 'k'
+		text_mem[6372] = 7'h69;   // 99:1:4 'i'
+		text_mem[6373] = 7'h6E;   // 99:1:5 'n'
+		text_mem[6374] = 7'h67;   // 99:1:6 'g'
+		text_mem[6376] = 7'h32;   // 99:1:8 '2'
+		text_mem[6400] = 7'h43;   // 100:0:0 'C'
+		text_mem[6401] = 7'h68;   // 100:0:1 'h'
+		text_mem[6402] = 7'h61;   // 100:0:2 'a'
+		text_mem[6403] = 7'h72;   // 100:0:3 'r'
+		text_mem[6404] = 7'h61;   // 100:0:4 'a'
+		text_mem[6405] = 7'h63;   // 100:0:5 'c'
+		text_mem[6406] = 7'h74;   // 100:0:6 't'
+		text_mem[6407] = 7'h65;   // 100:0:7 'e'
+		text_mem[6408] = 7'h72;   // 100:0:8 'r'
+		text_mem[6410] = 7'h53;   // 100:0:10 'S'
+		text_mem[6411] = 7'h65;   // 100:0:11 'e'
+		text_mem[6412] = 7'h6C;   // 100:0:12 'l'
+		text_mem[6413] = 7'h65;   // 100:0:13 'e'
+		text_mem[6414] = 7'h63;   // 100:0:14 'c'
+		text_mem[6415] = 7'h74;   // 100:0:15 't'
+		text_mem[6417] = 7'h2F;   // 100:0:17 '/'
+		text_mem[6432] = 7'h52;   // 100:1:0 'R'
+		text_mem[6433] = 7'h61;   // 100:1:1 'a'
+		text_mem[6434] = 7'h6E;   // 100:1:2 'n'
+		text_mem[6435] = 7'h6B;   // 100:1:3 'k'
+		text_mem[6436] = 7'h69;   // 100:1:4 'i'
+		text_mem[6437] = 7'h6E;   // 100:1:5 'n'
+		text_mem[6438] = 7'h67;   // 100:1:6 'g'
+		text_mem[6440] = 7'h33;   // 100:1:8 '3'
+		text_mem[6464] = 7'h55;   // 101:0:0 'U'
+		text_mem[6465] = 7'h6E;   // 101:0:1 'n'
+		text_mem[6466] = 7'h6B;   // 101:0:2 'k'
+		text_mem[6467] = 7'h6E;   // 101:0:3 'n'
+		text_mem[6468] = 7'h6F;   // 101:0:4 'o'
+		text_mem[6469] = 7'h77;   // 101:0:5 'w'
+		text_mem[6470] = 7'h6E;   // 101:0:6 'n'
+		text_mem[6472] = 7'h42;   // 101:0:8 'B'
+		text_mem[6473] = 7'h47;   // 101:0:9 'G'
+		text_mem[6474] = 7'h4D;   // 101:0:10 'M'
+		text_mem[6476] = 7'h31;   // 101:0:12 '1'
+		text_mem[6528] = 7'h55;   // 102:0:0 'U'
+		text_mem[6529] = 7'h6E;   // 102:0:1 'n'
+		text_mem[6530] = 7'h6B;   // 102:0:2 'k'
+		text_mem[6531] = 7'h6E;   // 102:0:3 'n'
+		text_mem[6532] = 7'h6F;   // 102:0:4 'o'
+		text_mem[6533] = 7'h77;   // 102:0:5 'w'
+		text_mem[6534] = 7'h6E;   // 102:0:6 'n'
+		text_mem[6536] = 7'h42;   // 102:0:8 'B'
+		text_mem[6537] = 7'h47;   // 102:0:9 'G'
+		text_mem[6538] = 7'h4D;   // 102:0:10 'M'
+		text_mem[6540] = 7'h31;   // 102:0:12 '1'
+		text_mem[6592] = 7'h47;   // 103:0:0 'G'
+		text_mem[6593] = 7'h61;   // 103:0:1 'a'
+		text_mem[6594] = 7'h6D;   // 103:0:2 'm'
+		text_mem[6595] = 7'h65;   // 103:0:3 'e'
+		text_mem[6597] = 7'h4F;   // 103:0:5 'O'
+		text_mem[6598] = 7'h76;   // 103:0:6 'v'
+		text_mem[6599] = 7'h65;   // 103:0:7 'e'
+		text_mem[6600] = 7'h72;   // 103:0:8 'r'
+		text_mem[6656] = 7'h55;   // 104:0:0 'U'
+		text_mem[6657] = 7'h6E;   // 104:0:1 'n'
+		text_mem[6658] = 7'h6B;   // 104:0:2 'k'
+		text_mem[6659] = 7'h6E;   // 104:0:3 'n'
+		text_mem[6660] = 7'h6F;   // 104:0:4 'o'
+		text_mem[6661] = 7'h77;   // 104:0:5 'w'
+		text_mem[6662] = 7'h6E;   // 104:0:6 'n'
+		text_mem[6664] = 7'h42;   // 104:0:8 'B'
+		text_mem[6665] = 7'h47;   // 104:0:9 'G'
+		text_mem[6666] = 7'h4D;   // 104:0:10 'M'
+		text_mem[6668] = 7'h32;   // 104:0:12 '2'
+		text_mem[6720] = 7'h45;   // 105:0:0 'E'
+		text_mem[6721] = 7'h6E;   // 105:0:1 'n'
+		text_mem[6722] = 7'h64;   // 105:0:2 'd'
+		text_mem[6723] = 7'h69;   // 105:0:3 'i'
+		text_mem[6724] = 7'h6E;   // 105:0:4 'n'
+		text_mem[6725] = 7'h67;   // 105:0:5 'g'
+		text_mem[6727] = 7'h36;   // 105:0:7 '6'
+		text_mem[6784] = 7'h45;   // 106:0:0 'E'
+		text_mem[6785] = 7'h6E;   // 106:0:1 'n'
+		text_mem[6786] = 7'h64;   // 106:0:2 'd'
+		text_mem[6787] = 7'h69;   // 106:0:3 'i'
+		text_mem[6788] = 7'h6E;   // 106:0:4 'n'
+		text_mem[6789] = 7'h67;   // 106:0:5 'g'
+		text_mem[6791] = 7'h31;   // 106:0:7 '1'
+		text_mem[6848] = 7'h45;   // 107:0:0 'E'
+		text_mem[6849] = 7'h6E;   // 107:0:1 'n'
+		text_mem[6850] = 7'h64;   // 107:0:2 'd'
+		text_mem[6851] = 7'h69;   // 107:0:3 'i'
+		text_mem[6852] = 7'h6E;   // 107:0:4 'n'
+		text_mem[6853] = 7'h67;   // 107:0:5 'g'
+		text_mem[6855] = 7'h32;   // 107:0:7 '2'
+		text_mem[6912] = 7'h45;   // 108:0:0 'E'
+		text_mem[6913] = 7'h6E;   // 108:0:1 'n'
+		text_mem[6914] = 7'h64;   // 108:0:2 'd'
+		text_mem[6915] = 7'h69;   // 108:0:3 'i'
+		text_mem[6916] = 7'h6E;   // 108:0:4 'n'
+		text_mem[6917] = 7'h67;   // 108:0:5 'g'
+		text_mem[6919] = 7'h33;   // 108:0:7 '3'
+		text_mem[6976] = 7'h55;   // 109:0:0 'U'
+		text_mem[6977] = 7'h6E;   // 109:0:1 'n'
+		text_mem[6978] = 7'h6B;   // 109:0:2 'k'
+		text_mem[6979] = 7'h6E;   // 109:0:3 'n'
+		text_mem[6980] = 7'h6F;   // 109:0:4 'o'
+		text_mem[6981] = 7'h77;   // 109:0:5 'w'
+		text_mem[6982] = 7'h6E;   // 109:0:6 'n'
+		text_mem[6984] = 7'h42;   // 109:0:8 'B'
+		text_mem[6985] = 7'h47;   // 109:0:9 'G'
+		text_mem[6986] = 7'h4D;   // 109:0:10 'M'
+		text_mem[6988] = 7'h34;   // 109:0:12 '4'
+		text_mem[7040] = 7'h45;   // 110:0:0 'E'
+		text_mem[7041] = 7'h6E;   // 110:0:1 'n'
+		text_mem[7042] = 7'h64;   // 110:0:2 'd'
+		text_mem[7043] = 7'h69;   // 110:0:3 'i'
+		text_mem[7044] = 7'h6E;   // 110:0:4 'n'
+		text_mem[7045] = 7'h67;   // 110:0:5 'g'
+		text_mem[7047] = 7'h38;   // 110:0:7 '8'
+		text_mem[7104] = 7'h45;   // 111:0:0 'E'
+		text_mem[7105] = 7'h6E;   // 111:0:1 'n'
+		text_mem[7106] = 7'h64;   // 111:0:2 'd'
+		text_mem[7107] = 7'h69;   // 111:0:3 'i'
+		text_mem[7108] = 7'h6E;   // 111:0:4 'n'
+		text_mem[7109] = 7'h67;   // 111:0:5 'g'
+		text_mem[7111] = 7'h39;   // 111:0:7 '9'
+		text_mem[7168] = 7'h45;   // 112:0:0 'E'
+		text_mem[7169] = 7'h6E;   // 112:0:1 'n'
+		text_mem[7170] = 7'h64;   // 112:0:2 'd'
+		text_mem[7171] = 7'h69;   // 112:0:3 'i'
+		text_mem[7172] = 7'h6E;   // 112:0:4 'n'
+		text_mem[7173] = 7'h67;   // 112:0:5 'g'
+		text_mem[7175] = 7'h35;   // 112:0:7 '5'
+		text_mem[7232] = 7'h45;   // 113:0:0 'E'
+		text_mem[7233] = 7'h6E;   // 113:0:1 'n'
+		text_mem[7234] = 7'h64;   // 113:0:2 'd'
+		text_mem[7235] = 7'h69;   // 113:0:3 'i'
+		text_mem[7236] = 7'h6E;   // 113:0:4 'n'
+		text_mem[7237] = 7'h67;   // 113:0:5 'g'
+		text_mem[7239] = 7'h34;   // 113:0:7 '4'
+		text_mem[7296] = 7'h45;   // 114:0:0 'E'
+		text_mem[7297] = 7'h6E;   // 114:0:1 'n'
+		text_mem[7298] = 7'h64;   // 114:0:2 'd'
+		text_mem[7299] = 7'h69;   // 114:0:3 'i'
+		text_mem[7300] = 7'h6E;   // 114:0:4 'n'
+		text_mem[7301] = 7'h67;   // 114:0:5 'g'
+		text_mem[7303] = 7'h37;   // 114:0:7 '7'
+		text_mem[7360] = 7'h57;   // 115:0:0 'W'
+		text_mem[7361] = 7'h69;   // 115:0:1 'i'
+		text_mem[7362] = 7'h6E;   // 115:0:2 'n'
+		text_mem[7363] = 7'h6E;   // 115:0:3 'n'
+		text_mem[7364] = 7'h65;   // 115:0:4 'e'
+		text_mem[7365] = 7'h72;   // 115:0:5 'r'
+		text_mem[7367] = 7'h53;   // 115:0:7 'S'
+		text_mem[7368] = 7'h63;   // 115:0:8 'c'
+		text_mem[7369] = 7'h72;   // 115:0:9 'r'
+		text_mem[7370] = 7'h65;   // 115:0:10 'e'
+		text_mem[7371] = 7'h65;   // 115:0:11 'e'
+		text_mem[7372] = 7'h6E;   // 115:0:12 'n'
+		text_mem[7424] = 7'h56;   // 116:0:0 'V'
+		text_mem[7425] = 7'h53;   // 116:0:1 'S'
+		text_mem[7427] = 7'h53;   // 116:0:3 'S'
+		text_mem[7428] = 7'h63;   // 116:0:4 'c'
+		text_mem[7429] = 7'h72;   // 116:0:5 'r'
+		text_mem[7430] = 7'h65;   // 116:0:6 'e'
+		text_mem[7431] = 7'h65;   // 116:0:7 'e'
+		text_mem[7432] = 7'h6E;   // 116:0:8 'n'
+		text_mem[7488] = 7'h54;   // 117:0:0 'T'
+		text_mem[7489] = 7'h6F;   // 117:0:1 'o'
+		text_mem[7490] = 7'h75;   // 117:0:2 'u'
+		text_mem[7491] = 7'h72;   // 117:0:3 'r'
+		text_mem[7492] = 7'h6E;   // 117:0:4 'n'
+		text_mem[7493] = 7'h61;   // 117:0:5 'a'
+		text_mem[7494] = 7'h6D;   // 117:0:6 'm'
+		text_mem[7495] = 7'h65;   // 117:0:7 'e'
+		text_mem[7496] = 7'h6E;   // 117:0:8 'n'
+		text_mem[7497] = 7'h74;   // 117:0:9 't'
+		text_mem[7499] = 7'h42;   // 117:0:11 'B'
+		text_mem[7500] = 7'h72;   // 117:0:12 'r'
+		text_mem[7501] = 7'h61;   // 117:0:13 'a'
+		text_mem[7502] = 7'h63;   // 117:0:14 'c'
+		text_mem[7503] = 7'h6B;   // 117:0:15 'k'
+		text_mem[7504] = 7'h65;   // 117:0:16 'e'
+		text_mem[7505] = 7'h74;   // 117:0:17 't'
+		text_mem[7552] = 7'h55;   // 118:0:0 'U'
+		text_mem[7553] = 7'h6E;   // 118:0:1 'n'
+		text_mem[7554] = 7'h6B;   // 118:0:2 'k'
+		text_mem[7555] = 7'h6E;   // 118:0:3 'n'
+		text_mem[7556] = 7'h6F;   // 118:0:4 'o'
+		text_mem[7557] = 7'h77;   // 118:0:5 'w'
+		text_mem[7558] = 7'h6E;   // 118:0:6 'n'
+		text_mem[7560] = 7'h42;   // 118:0:8 'B'
+		text_mem[7561] = 7'h47;   // 118:0:9 'G'
+		text_mem[7562] = 7'h4D;   // 118:0:10 'M'
+		text_mem[7564] = 7'h33;   // 118:0:12 '3'
+		text_mem[7616] = 7'h54;   // 119:0:0 'T'
+		text_mem[7617] = 7'h6F;   // 119:0:1 'o'
+		text_mem[7618] = 7'h75;   // 119:0:2 'u'
+		text_mem[7619] = 7'h72;   // 119:0:3 'r'
+		text_mem[7620] = 7'h6E;   // 119:0:4 'n'
+		text_mem[7621] = 7'h61;   // 119:0:5 'a'
+		text_mem[7622] = 7'h6D;   // 119:0:6 'm'
+		text_mem[7623] = 7'h65;   // 119:0:7 'e'
+		text_mem[7624] = 7'h6E;   // 119:0:8 'n'
+		text_mem[7625] = 7'h74;   // 119:0:9 't'
+		text_mem[7627] = 7'h43;   // 119:0:11 'C'
+		text_mem[7628] = 7'h68;   // 119:0:12 'h'
+		text_mem[7629] = 7'h61;   // 119:0:13 'a'
+		text_mem[7630] = 7'h6D;   // 119:0:14 'm'
+		text_mem[7631] = 7'h70;   // 119:0:15 'p'
+		text_mem[7632] = 7'h69;   // 119:0:16 'i'
+		text_mem[7633] = 7'h6F;   // 119:0:17 'o'
+		text_mem[7634] = 7'h6E;   // 119:0:18 'n'
+		text_mem[7680] = 7'h4D;   // 120:0:0 'M'
+		text_mem[7681] = 7'h72;   // 120:0:1 'r'
+		text_mem[7683] = 7'h42;   // 120:0:3 'B'
+		text_mem[7684] = 7'h65;   // 120:0:4 'e'
+		text_mem[7685] = 7'h61;   // 120:0:5 'a'
+		text_mem[7686] = 7'h72;   // 120:0:6 'r'
+		text_mem[7688] = 7'h41;   // 120:0:8 'A'
+		text_mem[7689] = 7'h70;   // 120:0:9 'p'
+		text_mem[7690] = 7'h70;   // 120:0:10 'p'
+		text_mem[7691] = 7'h65;   // 120:0:11 'e'
+		text_mem[7692] = 7'h61;   // 120:0:12 'a'
+		text_mem[7693] = 7'h72;   // 120:0:13 'r'
+		text_mem[7694] = 7'h73;   // 120:0:14 's'
 	end
 
 	// ---- font ROM: {code[6:0], row[2:0]} ----

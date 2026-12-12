@@ -296,12 +296,18 @@ module psikyo_pocket_top (
 
 	// ---- "Display BGM Title": music name overlay (bgm_overlay.sv) ----
 	// Games with a title table (bgm_data.sv, generated from tools/bgm/bgm_titles.json),
-	// recognised by their board flags (mod_board) from the .rom header:
-	//   1 = Strikers 1945   (0x0D protected sets, 0x05 unprotected sets)
-	//   2 = Samurai Aces / Sengoku Ace (0x02)
-	wire       is_s1945   = vertical && (mod_board == 8'h0D || mod_board == 8'h05);
-	wire       is_samurai = vertical && (mod_board == 8'h02);
-	wire [2:0] bgm_game   = is_s1945 ? 3'd1 : is_samurai ? 3'd2 : 3'd0;
+	// recognised by the board flags (mod_board) and orientation of the .rom header:
+	//   1 = Strikers 1945               vertical,   0x0D (protected sets) / 0x05 (unprotected sets)
+	//   2 = Samurai Aces / Sengoku Ace  vertical,   0x02
+	//   3 = Tengai / Sengoku Blade      horizontal, 0x1D
+	//   4 = Gunbird                     vertical,   0x01
+	//   5 = Battle K-Road               horizontal, 0x01
+	wire [2:0] bgm_game =
+		( vertical && (mod_board == 8'h0D || mod_board == 8'h05)) ? 3'd1 :
+		( vertical &&  mod_board == 8'h02)                        ? 3'd2 :
+		(!vertical &&  mod_board == 8'h1D)                        ? 3'd3 :
+		( vertical &&  mod_board == 8'h01)                        ? 3'd4 :
+		(!vertical &&  mod_board == 8'h01)                        ? 3'd5 : 3'd0;
 	wire       bgm_fill, bgm_edge;
 	wire [7:0] bgm_gray;
 	bgm_overlay #(.VERT_ORIENT(0)) u_bgm (
