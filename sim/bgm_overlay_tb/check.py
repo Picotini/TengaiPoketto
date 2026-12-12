@@ -25,7 +25,8 @@ d = sys.argv[1]
 scen = int(sys.argv[sys.argv.index('--scen') + 1]) if '--scen' in sys.argv else 0
 png = sys.argv[sys.argv.index('--png') + 1] if '--png' in sys.argv else None
 
-W, H, MARGIN = 224, 320, 2
+MARGIN = 2
+W, H = 224, 320       # upright frame; 320 x 224 for the horizontal games (scenario 3)
 GREY = [255, 238, 221, 204, 187, 170, 153, 136]
 FONT = [list(r) for r in FONT8X8_BASIC]
 FONT[0x7F] = gen_bgm_data.load_icon()
@@ -37,6 +38,8 @@ for g in json.load(open(os.path.join(here, '..', '..', 'tools', 'bgm', 'bgm_titl
 
 def load(n):
     raw = np.frombuffer(open(f'{d}/f{n}.bin', 'rb').read(), dtype=np.uint8).reshape(224, 320)
+    if W == 320:                                 # horizontal game: the raw frame is upright
+        return raw.copy()
     up = np.zeros((H, W), np.uint8)             # [v][u]
     for v in range(H):
         up[v, :] = raw[:, 319 - v]
@@ -97,6 +100,8 @@ def expect(cond, msg):
         errs.append(msg)
 
 
+if scen == 3:
+    W, H = 320, 224
 nfr = len([f for f in os.listdir(d) if f.endswith('.bin')])
 fr = [load(n) for n in range(nfr)]
 vis = [n for n in range(nfr) if (fr[n] != 0).any()]
@@ -136,6 +141,16 @@ elif scen == 1:
     if png:
         os.makedirs(png, exist_ok=True)
         render(fr[100][H - 30:, :], scale=4).save(f'{png}/longest_s1945.png')
+elif scen == 3:
+    lines = TITLES[(5, 0x2A)]
+    expect(len(lines) == 2, f'Battle K-Road 0x2A is a two-line title {lines}')
+    ref = model(lines, MARGIN + 1)
+    expect(int((ref != fr[50]).sum()) == 0, 'frame 50 equals the model (horizontal game, upright raw frame)')
+    bb = bbox(fr[50])
+    expect(H - 1 - bb[3] == MARGIN and bb[0] == MARGIN, f'margins {bb[0]} / {H - 1 - bb[3]} px')
+    if png:
+        os.makedirs(png, exist_ok=True)
+        render(fr[50][H - 40:, :], scale=6).save(f'{png}/horizontal.png')
 else:
     lines = TITLES[(2, 0x31)]
     expect(len(lines) == 2, 'Samurai Aces 0x31 is a two-line title')

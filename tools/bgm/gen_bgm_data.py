@@ -68,7 +68,7 @@ def build():
             assert all(0x20 <= ord(c) <= 0x7E for c in artist), f'non printable ASCII in {artist!r}'
             tracks.append((gid, cmd, lines, artist))
     n = len(tracks)
-    assert n <= 63, 'at most 63 tracks (6-bit index, 0 = none)'
+    assert n <= 127, 'at most 127 tracks (7-bit index, 0 = none)'
 
     font = [list(r) for r in FONT8X8_BASIC]
     font[ICON_CODE] = load_icon()
@@ -88,14 +88,14 @@ def build():
     w('\t// sound-latch command -> track index (0 = not a music command)')
     w('\tinput  wire [2:0]  game,')
     w('\tinput  wire [7:0]  cmd,')
-    w('\toutput reg  [5:0]  trk,')
+    w('\toutput reg  [6:0]  trk,')
     w('\t// text: title line 0 / line 1, 32 chars each, space padded (the artist is not displayed)')
-    w('\tinput  wire [5:0]  t_trk,')
+    w('\tinput  wire [6:0]  t_trk,')
     w('\tinput  wire        t_line,')
     w('\tinput  wire [4:0]  t_ch,')
     w('\toutput reg  [6:0]  t_char,')
     w('\t// overlay block size: width in characters (prefix + longest line), 1 = two lines')
-    w('\tinput  wire [5:0]  w_trk,')
+    w('\tinput  wire [6:0]  w_trk,')
     w('\toutput reg  [5:0]  w_chars,')
     w('\toutput reg         w_two,')
     w('\t// font: bit 0 = leftmost pixel')
@@ -110,8 +110,8 @@ def build():
     w('\talways @(posedge clk) begin')
     w('\t\tcase ({game, cmd})')
     for i, (gid, cmd, lines, artist) in enumerate(tracks, 1):
-        w(f"\t\t\t{{3'd{gid}, 8'h{cmd:02X}}}: trk <= 6'd{i};   // {' / '.join(lines)}")
-    w("\t\t\tdefault: trk <= 6'd0;")
+        w(f"\t\t\t{{3'd{gid}, 8'h{cmd:02X}}}: trk <= 7'd{i};   // {' / '.join(lines)}")
+    w("\t\t\tdefault: trk <= 7'd0;")
     w('\t\tendcase')
     w('\tend')
     w('')
@@ -119,16 +119,16 @@ def build():
     w('\talways @(posedge clk) begin')
     w('\t\tcase (w_trk)')
     for i, (gid, cmd, lines, artist) in enumerate(tracks, 1):
-        w(f"\t\t\t6'd{i}: begin w_chars <= 6'd{PREFIX_CHARS + max(len(l) for l in lines)}; w_two <= 1'b{1 if len(lines) == 2 else 0}; end")
+        w(f"\t\t\t7'd{i}: begin w_chars <= 6'd{PREFIX_CHARS + max(len(l) for l in lines)}; w_two <= 1'b{1 if len(lines) == 2 else 0}; end")
     w("\t\t\tdefault: begin w_chars <= 6'd0; w_two <= 1'b0; end")
     w('\t\tendcase')
     w('\tend')
     w('')
     depth = (n + 1) * 64
-    w('\t// ---- text ROM: {track[5:0], line, char[4:0]} ----')
+    w('\t// ---- text ROM: {track[6:0], line, char[4:0]} ----')
     w(f'\tlocalparam integer TEXT_DEPTH = {depth};')
     w('\treg [6:0] text_mem [0:TEXT_DEPTH-1];')
-    w('\twire [11:0] t_addr = {t_trk, t_line, t_ch};')
+    w('\twire [12:0] t_addr = {t_trk, t_line, t_ch};')
     w('\talways @(posedge clk) t_char <= (t_addr < TEXT_DEPTH) ? text_mem[t_addr] : 7\'h20;')
     w('\tinteger ti;')
     w('\tinitial begin')

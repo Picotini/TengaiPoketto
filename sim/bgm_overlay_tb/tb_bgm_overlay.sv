@@ -8,6 +8,7 @@
 //   1: frame 3 0x21, frame 20 0x30 (other title, replaces it), frame 60 0x30 again
 //      (same title, only re-arms the rest timer), frame 80 0x05 (not music, ignored)
 //   2: Samurai Aces, frame 3 command 0x31 (two-line title)
+//   3: Battle K-Road (horizontal game), frame 3 command 0x2A (two-line title)
 // One dump per frame goes to +OUT=<dir>/f<N>.bin
 `timescale 1ns/1ps
 module tb_bgm_overlay;
@@ -69,6 +70,9 @@ module tb_bgm_overlay;
 		if (scen == 2) begin
 			game = 3'd2;                      // Samurai Aces: two-line title
 			at_frame(3, 8'h31, 2);
+		end else if (scen == 3) begin
+			game = 3'd5; vertical = 1'b0;     // Battle K-Road: horizontal game, raw frame is upright
+			at_frame(3, 8'h2A, 2);            // "Character Select /" "Ranking 2"
 		end else
 			at_frame(3, 8'h21, 2);
 		if (scen == 1) begin
@@ -113,7 +117,7 @@ module tb_bgm_overlay;
 			end
 			frame_any = 0;
 			frame = frame + 1;
-			if (frame == ((scen == 1) ? 130 : (scen == 2) ? 60 : NFRAMES)) begin
+			if (frame == ((scen == 1) ? 130 : (scen == 2 || scen == 3) ? 60 : NFRAMES)) begin
 				$display("first visible frame %0d, last visible frame %0d", first_vis, last_vis);
 				$display("DONE frames=%0d", frame);
 				$finish;

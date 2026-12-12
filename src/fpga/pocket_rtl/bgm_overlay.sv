@@ -72,8 +72,8 @@ module bgm_overlay #(
 	// Titles ROM
 	// ------------------------------------------------------------------
 	reg  [7:0]  cmd_q = 8'd0;
-	wire [5:0]  trk_w;
-	reg  [5:0]  cur_trk = 6'd0;
+	wire [6:0]  trk_w;
+	reg  [6:0]  cur_trk = 7'd0;
 	wire [5:0]  w_chars;
 	wire        w_two;
 	wire [6:0]  t_char;
@@ -135,7 +135,7 @@ module bgm_overlay #(
 			start_sr <= 2'b00;
 		end else begin
 			// ev_d: trk_w (registered ROM lookup of cmd_q) is valid now
-			if (ev_d && trk_w != 6'd0) begin
+			if (ev_d && trk_w != 7'd0) begin
 				if (st != S_IDLE && cur_trk == trk_w) begin
 					// same music again: keep the block, re-arm the rest timer
 					if (st == S_HOLD) hold_cnt <= 9'd0;
